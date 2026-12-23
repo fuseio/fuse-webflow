@@ -12,7 +12,7 @@ const files = import.meta.glob<Item>('../content/*/*.json', { eager: true, impor
 
 export function collection(name: string, opts: { limit?: number; slugs?: string[] } = {}): Item[] {
   let items = Object.entries(files)
-    .filter(([path]) => path.split('/').at(-2) === name)
+    .filter(([path]) => path.split('/').slice(-2)[0] === name)
     .map(([, item]) => item)
     .filter((item) => !item.draft)
     .sort((a, b) => a.order - b.order);

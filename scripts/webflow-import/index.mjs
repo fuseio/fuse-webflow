@@ -108,11 +108,15 @@ async function prepare(route, html, meta) {
 const sitemap = await sitemapPaths();
 const staticRoutes = config.pages.map(pathOf);
 
-await mapLimit(staticRoutes, 6, async (route) => {
+// Pages are fetched in parallel but kept in list order: what the importer
+// infers (field names and order, attribute order) follows the order of
+// `docs`, so finishing order must not leak into the output.
+const pages = await mapLimit(staticRoutes, 6, async (route) => {
   const html = await fetchPage(route, { allowNotFound: route === config.notFound });
   if (html === null) throw new Error(`Page not found: ${route}`);
-  docs.set(route, await prepare(route, html, { kind: 'page' }));
+  return prepare(route, html, { kind: 'page' });
 });
+for (const d of pages) docs.set(d.route, d);
 
 for (const col of config.collections || []) {
   if (col.template === false) continue;
@@ -126,16 +130,21 @@ for (const col of config.collections || []) {
       if (path.startsWith(prefix)) slugs.add(path.slice(prefix.length).split(/[?#/]/)[0]);
     }
   }
-  await mapLimit([...slugs].filter(Boolean), 6, async (slug) => {
+  const items = await mapLimit([...slugs].filter(Boolean), 6, async (slug) => {
     const route = `${col.path}/${slug}`;
     const html = await fetchPage(route);
-    if (html === null) return report.notes.push(`${route}: not published (404), skipped`);
-    const d = await prepare(route, html, { kind: 'item', collection: col.name, slug });
+    return html === null ? { route, html } : { route, html, d: await prepare(route, html, { kind: 'item', collection: col.name, slug }) };
+  });
+  for (const { route, d } of items) {
+    if (!d) {
+      report.notes.push(`${route}: not published (404), skipped`);
+      continue;
+    }
     // Webflow marks CMS item pages with data-wf-collection; a folder of
     // static pages (/casestudies/a, /casestudies/b) has none and belongs in `pages`.
     if (!attr(d.htmlEl, 'data-wf-collection')) report.notes.push(`${route}: a static page, not a CMS item (no data-wf-collection): list it in \`pages\``);
     docs.set(route, d);
-  });
+  }
 }
 
 console.log(`Fetched ${docs.size} pages`);
@@ -217,9 +226,11 @@ function extract(d, node, depth = 1) {
     let comp = components.get(key);
     if (!comp) {
       const inner = outerHTML(n);
-      const base = /<nav\b/.test(inner)
+      const cls = classes(n)[0] || '';
+      // nav_fixed, navbar_component, footer_component… but not modal_footer.
+      const base = /<nav\b/.test(inner) || /^nav/i.test(cls)
         ? 'SiteNav'
-        : /<footer\b/.test(inner)
+        : /<footer\b/.test(inner) || /^footer/i.test(cls)
           ? 'SiteFooter'
           : `Block${(classes(n)[0] || n.tagName).replace(/(^|[^a-zA-Z0-9])([a-zA-Z0-9])/g, (m, s, c) => c.toUpperCase())}`;
       comp = { name: uniqueName(base, takenNames), node: n, currentHrefs: new Set() };
@@ -530,7 +541,13 @@ async function removeGenerated(dir) {
 }
 await removeGenerated('src/pages');
 await removeGenerated('src/components/webflow');
-for (const name of collectionItems.keys()) await rm(out('src/content', name), { recursive: true, force: true });
+// Content folders are listed in a manifest, so a collection an earlier run
+// made (and this one no longer does) is removed too.
+const MANIFEST = 'src/content/.webflow-import.json';
+const previous = await readFile(out(MANIFEST), 'utf8').then(JSON.parse, () => ({ collections: [] }));
+for (const name of new Set([...previous.collections, ...collectionItems.keys()])) {
+  await rm(out('src/content', name), { recursive: true, force: true });
+}
 
 // Layout
 const htmlAttrsShared = docs.get(staticRoutes[0]).htmlEl.attrs.filter((a) => !STRIP_HTML_ATTRS.has(a.name));
@@ -694,6 +711,15 @@ for (const [name, store] of collectionItems) {
   }
 }
 
+// Laid out the way Prettier formats JSON (a short array stays on one line).
+const manifestList = JSON.stringify([...collectionItems.keys()]).replace(/","/g, '", "');
+await emit(
+  MANIFEST,
+  `{\n  "note": ${JSON.stringify(GENERATED)},\n  "collections": ${
+    manifestList.length <= 60 ? manifestList : JSON.stringify([...collectionItems.keys()], null, 4).replace(/\n\]$/, '\n  ]')
+  }\n}\n`,
+);
+
 // Helpers used by the generated pages
 await emit(
   'src/lib/webflow.ts',
@@ -711,7 +737,7 @@ const files = import.meta.glob<Item>('../content/*/*.json', { eager: true, impor
 
 export function collection(name: string, opts: { limit?: number; slugs?: string[] } = {}): Item[] {
   let items = Object.entries(files)
-    .filter(([path]) => path.split('/').at(-2) === name)
+    .filter(([path]) => path.split('/').slice(-2)[0] === name)
     .map(([, item]) => item)
     .filter((item) => !item.draft)
     .sort((a, b) => a.order - b.order);
@@ -774,10 +800,10 @@ ${formLines(report.forms.filter((f) => !f.webflow)) || '- none'}
 ${[...report.unmatchedLists, ...report.staticLists].map((f) => `- ${f}`).join('\n') || '- all lists matched a collection'}
 
 ## Notes
-${report.notes.map((f) => `- ${f}`).join('\n') || '- none'}
+${[...report.notes].sort().map((f) => `- ${f}`).join('\n') || '- none'}
 
 ## Assets that failed to download
-${report.failedAssets.map((f) => `- ${f}`).join('\n') || '- none'}
+${[...report.failedAssets].sort().map((f) => `- ${f}`).join('\n') || '- none'}
 `,
 );
 console.log('Done. See scripts/webflow-import/REPORT.md');

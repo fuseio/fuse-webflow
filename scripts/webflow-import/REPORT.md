@@ -9,7 +9,7 @@ Pages: 28 · CMS item pages: 195 · Components: BlockWEmbed, BlockGlobalStyles, 
 - <form id="wf-form-filter" name="wf-form-filter" data-name="filter"> on 1 page(s): /ecosystem
 
 ## Other forms (post to their own service; keep working)
-- <form> → a0440f5e.sibforms.com on 167 page(s): /, /mobile, /network, /sdk, /glossary, …
+- <form> → a0440f5e.sibforms.com on 167 page(s): /, /ecosystem, /mobile, /network, /sdk, …
 - <form> → no action (handled by a script) on 1 page(s): /ecosystem
 
 ## Lists
@@ -23,5 +23,5 @@ Pages: 28 · CMS item pages: 195 · Components: BlockWEmbed, BlockGlobalStyles, 
 - src/pages/ecosystem.astro: list of "ecosystem-tags" shows every item in an order of its own (kept as a fixed list of slugs)
 
 ## Assets that failed to download
-- https://cdn.prod.website-files.com/649c3976e8157bc14fbb1795/649c3976e8157bc14fbb1999_Home%20Page.json: 403 https://cdn.prod.website-files.com/649c3976e8157bc14fbb1795/649c3976e8157bc14fbb1999_Home%20Page.json
 - https://cdn.prod.website-files.com/649c3976e8157bc14fbb1795/649c3976e8157bc14fbb1949_Home%20Page%20Slow.json: 403 https://cdn.prod.website-files.com/649c3976e8157bc14fbb1795/649c3976e8157bc14fbb1949_Home%20Page%20Slow.json
+- https://cdn.prod.website-files.com/649c3976e8157bc14fbb1795/649c3976e8157bc14fbb1999_Home%20Page.json: 403 https://cdn.prod.website-files.com/649c3976e8157bc14fbb1795/649c3976e8157bc14fbb1999_Home%20Page.json
