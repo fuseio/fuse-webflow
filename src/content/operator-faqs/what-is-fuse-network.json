@@ -1,0 +1,6 @@
+{
+  "slug": "what-is-fuse-network",
+  "order": 1,
+  "question": "What is Fuse Network?",
+  "answer": "<p>Fuse.io (or simply Fuse) was launched in 2019 with the aim to offer businesses and developers a comprehensive suite of infrastructure tools to enable web3 payments on their applications, making it easy to unlock and extend their functionalities;<strong>‍</strong></p><p>‍</p><p><strong>The underlying blockchain</strong> is a Layer 1 Ethereum Virtual Machine (EVM)-compatible, making it easy to port or migrate existing applications created for the Ethereum network or other EVM-compatible networks. The Fuse blockchain maintains a sub-5-second average block generation time with transactions costing as little as $0.001. The Native Token is FUSE.</p><p>‍</p><p><strong>Fuse SDK and API</strong> a set of tools designed to let companies plug web3 services and crypto payments into their existing client applications. The product is designed to provide an easy way for companies looking to upgrade their apps and save on development costs.</p><p>‍</p><p><strong>The Mobile Stack</strong> that enables companies to build mobile-first applications for both iOS and Android platforms. With this stack, SMBs can easily create their next app with web3 capabilities powered by the Fuse network or upgrade their existing apps by integrating the Fuse Flutter SDK.</p>"
+}

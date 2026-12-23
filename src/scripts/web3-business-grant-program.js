@@ -75,8 +75,8 @@ $(function () {
 
         $("<img />", {
           src: largeDevice
-            ? "https://uploads-ssl.webflow.com/63a6d0820bd1f472b4150067/64da462e2ea93c58bc64fc9d_Frame%201000005457.svg"
-            : "https://uploads-ssl.webflow.com/63a6d0820bd1f472b4150067/6550bb8609a9b72b15dfb3a3_Frame%201000005457.svg",
+            ? "/wf/63a6d0820bd1f472b4150067/64da462e2ea93c58bc64fc9d_Frame-1000005457.svg"
+            : "/wf/63a6d0820bd1f472b4150067/6550bb8609a9b72b15dfb3a3_Frame-1000005457.svg",
         }).appendTo($(".hbspt-form"));
 
         $('<p class="hbspt-form-title">Become an Operator</p>').prependTo(

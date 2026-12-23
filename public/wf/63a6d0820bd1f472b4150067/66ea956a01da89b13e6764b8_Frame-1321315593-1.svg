@@ -1,0 +1,8 @@
+<svg width="42" height="760" viewBox="0 0 42 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="21" cy="21" r="21" transform="matrix(-1 0 0 1 42 0.31543)" fill="#B4F9BA"/>
+<path d="M12 21.5L18.5004 28L30.9177 11" stroke="black" stroke-width="2"/>
+<path d="M21.2461 52.3154L20.752 392.5" stroke="black" stroke-dasharray="24 24"/>
+<circle cx="21" cy="21" r="21" transform="matrix(-1 0 0 1 42 402.5)" fill="#B4F9BA"/>
+<path d="M20.4148 454.5L21.5847 708" stroke="black" stroke-dasharray="24 24"/>
+<circle cx="21" cy="21" r="21" transform="matrix(-1 0 0 1 42 718)" fill="#B4F9BA"/>
+</svg>

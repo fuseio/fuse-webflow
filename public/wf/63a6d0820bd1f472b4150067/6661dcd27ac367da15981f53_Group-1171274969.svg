@@ -1,0 +1,27 @@
+<svg width="360" height="246" viewBox="0 0 360 246" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_b_27572_3763)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M216.323 -215.288L97.7761 -282.611L0.449219 -223.337V86.9362L117.534 155.723V-157.477L216.323 -215.288Z" fill="#A2F5AA"/>
+<path d="M216.323 -215.288L117.534 -157.477V155.723L216.323 96.6253V-215.288Z" fill="#477D4C"/>
+<path d="M216.323 -215.288L97.7761 -282.611L0.449219 -223.337M216.323 -215.288L117.534 -157.477M216.323 -215.288V96.6253L117.534 155.723M117.534 -157.477V155.723M117.534 -157.477L0.449219 -223.337M117.534 155.723L0.449219 86.9362V-223.337" stroke="black" stroke-width="0.5"/>
+</g>
+<g filter="url(#filter1_b_27572_3763)">
+<path d="M273.41 245L544.9 87.6682V-49.3286L273.41 107.426V245Z" fill="#A2F5AA"/>
+<path d="M273.41 245V107.426L176.084 51.8108V186.458L273.41 245Z" fill="#A2F5AA"/>
+<path d="M273.41 107.426L544.9 -49.3286L443.587 -104.25L176.084 51.8108L273.41 107.426Z" fill="#477D4C"/>
+<path d="M273.41 245L544.9 87.6682V-49.3286M273.41 245V107.426M273.41 245L176.084 186.458V51.8108M273.41 107.426L544.9 -49.3286M273.41 107.426L176.084 51.8108M544.9 -49.3286L443.587 -104.25L176.084 51.8108" stroke="black" stroke-width="0.5"/>
+</g>
+<defs>
+<filter id="filter0_b_27572_3763" x="-19.8008" y="-302.901" width="256.373" height="478.915" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feGaussianBlur in="BackgroundImageFix" stdDeviation="10"/>
+<feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_27572_3763"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_27572_3763" result="shape"/>
+</filter>
+<filter id="filter1_b_27572_3763" x="155.834" y="-124.536" width="409.316" height="389.827" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feGaussianBlur in="BackgroundImageFix" stdDeviation="10"/>
+<feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_27572_3763"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_27572_3763" result="shape"/>
+</filter>
+</defs>
+</svg>

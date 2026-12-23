@@ -1,0 +1,25 @@
+<svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6276_1459)">
+<g filter="url(#filter0_d_6276_1459)">
+<path d="M48.0012 24.4155C51.4753 29.0583 41.2806 38.0518 43.5857 34.3505H21.8652C19.5275 31.2661 17.9042 27.9219 17.125 24.4155H48.0012Z" fill="black"/>
+<path d="M41.7013 51.2011C38.6169 53.6686 35.2728 55.779 31.7339 57.5648L30.0131 58.4413L28.26 57.5648C11.8965 49.3505 2.15625 35.2273 2.15625 19.7403V1.55869H12.1236V19.7403C12.1236 20.9091 12.1886 22.0455 12.351 23.2143C13.6173 32.6298 19.9482 41.2986 29.9483 47.1427L29.9806 47.1752C29.9806 47.1752 30.0131 47.1752 30.0131 47.1427L30.0456 47.1102C33.6819 49.1556 37.6105 50.5192 41.7013 51.2011Z" fill="black"/>
+<path d="M57.5453 24.4155C57.0907 28.0194 56.0843 31.5258 54.6232 34.8376C51.896 40.9738 47.5129 46.5581 41.7013 51.2334C37.6105 50.5517 33.6819 49.1556 30.0781 47.1426C31.3767 46.3634 32.643 45.5517 33.8767 44.6426C34.0066 44.5776 34.1039 44.4803 34.2339 44.3829C40.9871 39.5127 45.8571 32.4674 47.9999 24.448H57.5453V24.4155Z" fill="black"/>
+<path d="M57.8427 1.55869H12.1289V11.5261H57.8427V1.55869Z" fill="black"/>
+<path d="M57.8397 11.5261V19.7404C57.8397 20.0651 57.8397 20.4222 57.8072 20.7468H47.8398C47.8398 20.4222 47.8398 20.0651 47.8398 19.7404V11.5261H57.8397Z" fill="black"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_6276_1459" x="-1.84375" y="1.55869" width="63.6875" height="64.8826" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0196078 0 0 0 0 0.133333 0 0 0 0 0.207843 0 0 0 0.07 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_6276_1459"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_6276_1459" result="shape"/>
+</filter>
+<clipPath id="clip0_6276_1459">
+<rect width="60" height="60" fill="white"/>
+</clipPath>
+</defs>
+</svg>
