@@ -1,3 +1,5 @@
+import { asset } from '../utils/asset';
+
 $(function () {
   function hideRoadVerticalImageOnSmallerScreen() {
     const baseWidth = 1440;
@@ -75,8 +77,8 @@ $(function () {
 
         $("<img />", {
           src: largeDevice
-            ? "/wf/63a6d0820bd1f472b4150067/64da462e2ea93c58bc64fc9d_Frame-1000005457.svg"
-            : "/wf/63a6d0820bd1f472b4150067/6550bb8609a9b72b15dfb3a3_Frame-1000005457.svg",
+            ? asset("/wf/63a6d0820bd1f472b4150067/64da462e2ea93c58bc64fc9d_Frame-1000005457.svg")
+            : asset("/wf/63a6d0820bd1f472b4150067/6550bb8609a9b72b15dfb3a3_Frame-1000005457.svg"),
         }).appendTo($(".hbspt-form"));
 
         $('<p class="hbspt-form-title">Become an Operator</p>').prependTo(

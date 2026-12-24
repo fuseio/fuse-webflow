@@ -1,4 +1,5 @@
 import { CountUp } from 'countup.js';
+import { asset } from './asset';
 
 export function animateHeroNumbers() {
   const countUpDigits = [
@@ -124,67 +125,67 @@ export function moreSuccessStories() {
     {
       name: "Freedom",
       nameImage:
-        "/wf/63a6d0820bd1f472b4150067/65ed8d568a11ffe1399274aa_Image-139.png",
+        asset("/wf/63a6d0820bd1f472b4150067/65ed8d568a11ffe1399274aa_Image-139.png"),
       description: "Freedom: Real world assets for businesses",
       flag: "Thailand",
       flagImage:
-        "/wf/63a6d0820bd1f472b4150067/65ed8ecdd2f4a08599955790_Frame-1000005445.svg",
+        asset("/wf/63a6d0820bd1f472b4150067/65ed8ecdd2f4a08599955790_Frame-1000005445.svg"),
       banner:
-        "/wf/63a6d0820bd1f472b4150067/65ed8c4684b3fb349d6b7d6c_Frame-1000004852.png",
+        asset("/wf/63a6d0820bd1f472b4150067/65ed8c4684b3fb349d6b7d6c_Frame-1000004852.png"),
       link: `${window.location.origin}/casestudies/freedom`,
       exists: true,
     },
     {
       name: "Mystic Valley",
       nameImage:
-        "/wf/63a6d0820bd1f472b4150067/65ed9ee9e2198cc571ee6293_image-26.png",
+        asset("/wf/63a6d0820bd1f472b4150067/65ed9ee9e2198cc571ee6293_image-26.png"),
       description: "Revolutionizing event payments with Freedom wallet",
       flag: "Thailand",
       flagImage:
-        "/wf/63a6d0820bd1f472b4150067/65ed8ecdd2f4a08599955790_Frame-1000005445.svg",
+        asset("/wf/63a6d0820bd1f472b4150067/65ed8ecdd2f4a08599955790_Frame-1000005445.svg"),
       banner:
-        "/wf/63a6d0820bd1f472b4150067/65ed9ee9a4f1df10ff246e9e_Frame-1000004792.png",
+        asset("/wf/63a6d0820bd1f472b4150067/65ed9ee9a4f1df10ff246e9e_Frame-1000004792.png"),
       link: `${window.location.origin}/casestudies/mystic-valley`,
       exists: true,
     },
     {
       name: "Sanduk",
       nameImage:
-        "/wf/63a6d0820bd1f472b4150067/65edb282726cb0f88c030efc_Sanduk.svg",
+        asset("/wf/63a6d0820bd1f472b4150067/65edb282726cb0f88c030efc_Sanduk.svg"),
       description:
         "Hold, send, and receive Digital Dollars in Kenya on Fuse Network.",
       flag: "Kenya",
       flagImage:
-        "/wf/63a6d0820bd1f472b4150067/65edb283d2e2ac07348a674f_Frame-1000005443.svg",
+        asset("/wf/63a6d0820bd1f472b4150067/65edb283d2e2ac07348a674f_Frame-1000005443.svg"),
       banner:
-        "/wf/63a6d0820bd1f472b4150067/65edb283d2f4a08599a5577c_Frame-1000005150.png",
+        asset("/wf/63a6d0820bd1f472b4150067/65edb283d2f4a08599a5577c_Frame-1000005150.png"),
       link: `${window.location.origin}/casestudies/sanduk`,
       exists: true,
     },
     {
       name: "Zneakrz",
       nameImage:
-        "/wf/63a6d0820bd1f472b4150067/65edb38af518f11425f59dbb_ZNEAKRZ.svg",
+        asset("/wf/63a6d0820bd1f472b4150067/65edb38af518f11425f59dbb_ZNEAKRZ.svg"),
       description: "Frictionless web3 commerce with Zneakrz",
       flag: "United States",
       flagImage:
-        "/wf/63a6d0820bd1f472b4150067/65edb38ac45647ad7dd06573_Frame-1000005443.svg",
+        asset("/wf/63a6d0820bd1f472b4150067/65edb38ac45647ad7dd06573_Frame-1000005443.svg"),
       banner:
-        "/wf/63a6d0820bd1f472b4150067/65edb38b370b0f7f3a1bec95_Frame-1000004852.png",
+        asset("/wf/63a6d0820bd1f472b4150067/65edb38b370b0f7f3a1bec95_Frame-1000004852.png"),
       link: `${window.location.origin}/casestudies/zneakrz`,
       exists: true,
     },
     {
       name: "Chromepay",
       nameImage:
-        "/wf/63a6d0820bd1f472b4150067/65edb53358df5f9df9a8a86e_CHROMEPAY.svg",
+        asset("/wf/63a6d0820bd1f472b4150067/65edb53358df5f9df9a8a86e_CHROMEPAY.svg"),
       description:
         "Chromepay bridging financial services with unbanked communities using their decentralized identity solution",
       flag: "Ethiopia",
       flagImage:
-        "/wf/63a6d0820bd1f472b4150067/65edb53358df5f9df9a8a872_Frame-1000005444.svg",
+        asset("/wf/63a6d0820bd1f472b4150067/65edb53358df5f9df9a8a872_Frame-1000005444.svg"),
       banner:
-        "/wf/63a6d0820bd1f472b4150067/65edb533726cb0f88c043f08_Frame-1000004852.png",
+        asset("/wf/63a6d0820bd1f472b4150067/65edb533726cb0f88c043f08_Frame-1000004852.png"),
       link: `${window.location.origin}/casestudies/chromepay`,
       exists: true,
     },
