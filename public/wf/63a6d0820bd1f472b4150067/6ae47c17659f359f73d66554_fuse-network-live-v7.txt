@@ -1,0 +1,1498 @@
+<style>#fzr{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fuse Network Roadmap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Fuse is an EVM-compatible Layer 1 for real-world payments, with its own chain, contracts and apps, and FUSE capped at 400M with a share of profit buying it back.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet">
+<style>
+.fz-root{color-scheme:light;--ink:#1A1A1A;--body:#5C5C5C;--muted:#999;--line:#E8E8E6;--card:#F5F6F4;--bg:#FFFFFF;--mint:#B4F9BA;--mint-soft:#F0FCF1;--green:#6EDC78;--green-d:#2FB344;--forest:#085229;--night:#0B0F0C;--night-2:#141A16;--night-line:#243028;--r-lg:28px;--r-md:20px;--shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.06);--nav-h:0px}
+:where(.fz-root) *{box-sizing:border-box}
+html{scroll-behavior:smooth}
+.fz-root{margin:0;font-family:"Mona Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--body);background:var(--bg);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+:where(.fz-root) a{color:inherit}
+:where(.fz-root) svg.fz-ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fz-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+:where(.fz-root) h1,:where(.fz-root) h2,:where(.fz-root) h3,:where(.fz-root) h4{color:var(--ink);font-weight:600;letter-spacing:-.025em;margin:0}
+:where(.fz-root) h1{font-size:clamp(42px,6.2vw,76px);line-height:1}
+:where(.fz-root) h2{font-size:clamp(30px,4vw,50px);line-height:1.05}
+:where(.fz-root) h3{font-size:20px;line-height:1.2;letter-spacing:-.015em}
+.fz-serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.fz-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--forest);margin-bottom:16px}
+.fz-eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green-d)}
+.fz-lede{font-size:clamp(17px,1.5vw,20px);line-height:1.5;max-width:640px;margin:18px 0 0}
+.fz-btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 26px;border-radius:100px;font-size:16px;font-weight:500;text-decoration:none;transition:transform .2s,background .2s,color .2s;white-space:nowrap}
+.fz-btn:hover{transform:translateY(-2px)}
+.fz-btn-dark{background:#000;color:#fff}
+.fz-btn-line{border:1px solid var(--ink);color:var(--ink);background:transparent}
+.fz-btn-line:hover{background:var(--ink);color:#fff}
+.fz-btn-mint{background:var(--mint);color:#000}
+.fz-btn-sm{height:38px;padding:0 18px;font-size:14px}
+.fz-btn svg.fz-ic{width:18px;height:18px}
+.fz-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.fz-note{font-size:13px;color:var(--muted);margin:12px 0 0}
+.fz-pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;line-height:1}
+.fz-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.fz-pill.fz-live{background:#DCFADF;color:#0B7A32}
+.fz-pill.fz-live::before,.fz-pill.fz-prog::before{animation:fz-pulse 1.8s ease-out infinite}
+.fz-pill.fz-launch{background:#FFF1D1;color:#946000}
+.fz-pill.fz-next{background:#EFEFEF;color:#6A6A6A}
+.fz-pill.fz-prog{background:#E3EDFF;color:#2456C7}
+.fz-pill.fz-prop{background:#EFEAFF;color:#5B3FD1}
+@keyframes fz-pulse{0%{box-shadow:0 0 0 0 currentColor}
+70%{box-shadow:0 0 0 6px transparent}
+100%{box-shadow:0 0 0 0 transparent}}
+.fz-js .fz-reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.fz-js .fz-reveal.fz-in{opacity:1;transform:none}
+.fz-js .fz-reveal.fz-d1{transition-delay:.08s}
+.fz-js .fz-reveal.fz-d2{transition-delay:.16s}
+.fz-js .fz-reveal.fz-d3{transition-delay:.24s}
+.fz-hero{background:linear-gradient(180deg,#B4F9BA 0%,#CFFBD3 48%,#EEFCEF 82%,var(--card) 100%);padding:150px 0 72px;overflow:hidden;position:relative}
+.fz-hero-deco span{position:absolute;border-radius:50%;border:2px solid rgba(47,179,68,.35);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75),rgba(180,249,186,.5));animation:fz-float 9s ease-in-out infinite}
+@keyframes fz-float{0%,100%{transform:translateY(0) rotate(0)}
+50%{transform:translateY(-18px) rotate(8deg)}}
+.fz-hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:40px;align-items:center;position:relative}
+.fz-hero-tag{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:99px;padding:6px 14px 6px 6px;font-size:14px;font-weight:500;color:var(--ink);margin-bottom:26px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.fz-hero-tag b{background:#000;color:var(--mint);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}
+.fz-hero .fz-lede{color:#3E4A40}
+.fz-cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.fz-hero-art svg{width:100%;height:auto;display:block;overflow:visible}
+.fz-hero-art .fz-lbl-t{font:600 17px "Mona Sans",sans-serif;fill:var(--ink)}
+.fz-hero-art .fz-lbl-s{font:400 14px "Mona Sans",sans-serif;fill:#4D5A4F}
+.fz-coin-bob{animation:fz-bob 4s ease-in-out infinite}
+@keyframes fz-bob{0%,100%{transform:translateY(0)}
+50%{transform:translateY(-8px)}}
+.fz-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:64px}
+.fz-stat{background:rgba(255,255,255,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(0,0,0,.06);border-radius:24px;padding:24px}
+.fz-stat b{display:block;font-size:clamp(32px,4vw,48px);font-weight:600;color:var(--ink);letter-spacing:-.035em;line-height:1;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.fz-stat b em{font-style:normal;color:var(--green-d)}
+.fz-stat>span{font-size:15px;color:#4D5A4F}
+@media(max-width:900px){.fz-hero-grid{grid-template-columns:1fr}
+.fz-hero{padding-top:120px}
+.fz-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.fz-stats{gap:10px;margin-top:44px}
+.fz-stat{padding:18px 14px;border-radius:20px}
+.fz-stat b{font-size:27px}
+.fz-stat>span{font-size:13px}}
+.fz-xp{background:var(--card);padding:0 0 88px;position:relative;overflow-x:clip}
+.fz-xp-bar{position:sticky;top:var(--nav-h);z-index:30;padding:12px 0;background:linear-gradient(180deg,var(--card) 80%,rgba(245,246,244,0))}
+.fz-xp-tabs{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px;width:max-content;max-width:100%;margin:0 auto;overflow-x:auto;scrollbar-width:none;box-shadow:0 8px 24px rgba(0,0,0,.07)}
+.fz-xp-tabs::-webkit-scrollbar{display:none}
+.fz-xp-tab{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;transition:background .2s,color .2s;flex:none}
+.fz-xp-tab svg.fz-ic{width:18px;height:18px}
+.fz-xp-tab:hover{background:var(--card)}
+.fz-xp-panel{position:relative;padding-top:24px}
+.fz-xp-panel{display:none}
+@keyframes fz-panelIn{from{opacity:0;transform:translateY(14px)}
+to{opacity:1;transform:none}}
+.fz-xp-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:end;margin-bottom:26px}
+.fz-xp-head h2{font-size:clamp(28px,3.4vw,44px)}
+.fz-xp-head .fz-lede{margin:0;font-size:17px}
+.fz-xp-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px;padding-top:18px;border-top:1px solid #E1E4DF}
+.fz-xp-go{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink);padding:6px 4px;text-align:left}
+.fz-xp-go.fz-next{text-align:right;margin-left:auto}
+.fz-xp-go small{display:block;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.fz-xp-go svg.fz-ic{width:18px;height:18px;transition:transform .2s}
+.fz-xp-go.fz-prev svg.fz-ic{transform:rotate(180deg)}
+.fz-xp-go.fz-next:hover svg.fz-ic{transform:translateX(4px)}
+.fz-xp-go.fz-prev:hover svg.fz-ic{transform:rotate(180deg) translateX(4px)}
+.fz-xp-go:focus-visible{outline:2px solid var(--green-d);border-radius:8px}
+@media(max-width:900px){.fz-xp-head{grid-template-columns:1fr;gap:10px}}
+@media(max-width:640px){.fz-xp-tabs{border-radius:18px}
+.fz-xp-tab{padding:9px 13px;font-size:14px}}
+.fz-leak{padding:32px 36px}
+.fz-bills{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.fz-bill-col+.fz-bill-col{border-left:1px solid var(--line);padding-left:40px}
+.fz-leak-label{margin-bottom:18px}
+.fz-leak-label b{display:block;color:var(--ink);font-size:18px;font-weight:600}
+.fz-leak-label span{font-size:14px}
+.fz-bill-cut,.fz-bill-lbls{display:flex;align-items:flex-start}
+.fz-bill-cut svg{display:block;flex:var(--w) 1 0;min-width:0;height:auto;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s,opacity .7s,margin .7s}
+.fz-bill-cut svg+svg,.fz-bill-lbls span+span{margin-left:8px}
+.fz-bill-cut .fz-rent{filter:grayscale(1);opacity:.42;transform:translateY(var(--dy)) rotate(var(--r))}
+.fz-bill-cut .fz-kept{filter:drop-shadow(0 8px 16px rgba(47,179,68,.4))}
+.fz-js .fz-leak:not(.fz-in) .fz-bill-cut svg{margin-left:0;filter:none;opacity:1;transform:none}
+.fz-bill-cut .fz-rent:nth-child(1){transition-delay:.3s}
+.fz-bill-cut .fz-rent:nth-child(2){transition-delay:.45s}
+.fz-bill-cut .fz-rent:nth-child(3){transition-delay:.6s}
+.fz-bill-cut .fz-rent:nth-child(4){transition-delay:.75s}
+.fz-bill-cut .fz-rent:nth-child(5){transition-delay:.9s}
+.fz-bill-lbls{margin-top:28px}
+.fz-bill-lbls span{flex:var(--w) 1 0;min-width:0;text-align:center;font-size:12px;line-height:1.25;color:#8A908B}
+.fz-bill-lbls b{display:block;font-size:12.5px;font-weight:600;color:#5C5C5C}
+.fz-bill-lbls small{display:block;font-size:11px;margin-top:2px}
+.fz-bill-lbls .fz-kept b{color:var(--green-d)}
+.fz-bill-lbls.fz-two b{color:var(--ink)}
+.fz-bill-lbls.fz-two .fz-burn b{color:var(--forest)}
+.fz-bill-whole{position:relative;filter:drop-shadow(0 10px 22px rgba(47,179,68,.3))}
+.fz-bill-whole svg{display:block;width:100%;height:auto}
+.fz-bill-burn{position:absolute;top:0;right:0;bottom:0;width:22%;border-left:2px dashed var(--forest);border-radius:0 2% 2% 0/0 4.7% 4.7% 0;background:repeating-linear-gradient(135deg,rgba(8,82,41,.3) 0 7px,rgba(8,82,41,.08) 7px 14px)}
+.fz-bill-flame{position:absolute;top:-17px;right:50%;transform:translateX(50%);box-shadow:0 0 0 3px #fff;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--mint);display:grid;place-items:center}
+.fz-bill-flame svg.fz-ic{width:18px;height:18px}
+.fz-leak-axis{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media(max-width:860px){.fz-bills{grid-template-columns:1fr;gap:30px}
+.fz-bill-col+.fz-bill-col{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:26px}}
+@media(max-width:520px){.fz-bill-lbls small{display:none}
+.fz-bill-lbls b{font-size:10.5px}
+.fz-bill-cut svg+svg,.fz-bill-lbls span+span{margin-left:3px}}
+.fz-outcome{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.fz-oc{border-radius:var(--r-md);padding:24px 26px}
+.fz-oc h4{font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+.fz-oc ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fz-oc li{display:flex;gap:12px;align-items:center;font-size:16px;color:var(--ink)}
+.fz-oc li .fz-ic{width:26px;height:26px;padding:5px;border-radius:50%}
+.fz-oc.fz-bad{background:#fff;border:1px solid var(--line)}
+.fz-oc.fz-bad h4{color:#777}
+.fz-oc.fz-bad .fz-ic{background:#ECECEC;color:#777}
+.fz-oc.fz-good{background:var(--ink)}
+.fz-oc.fz-good h4{color:var(--mint)}
+.fz-oc.fz-good li{color:#fff}
+.fz-oc.fz-good .fz-ic{background:var(--mint);color:var(--forest)}
+@media(max-width:760px){.fz-leak{padding:22px 16px}
+.fz-outcome{grid-template-columns:1fr}}
+.fz-stack-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.fz-stack-list{position:relative;max-width:520px;width:100%;margin:0 auto}
+.fz-stack-list svg{display:block;width:100%;height:auto;overflow:visible}
+.fz-stack-list .fz-layer{cursor:pointer;outline:none;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.fz-stack-list .fz-layer .fz-top,.fz-stack-list .fz-layer .fz-sl,.fz-stack-list .fz-layer .fz-sr{transition:fill .25s,stroke .25s}
+.fz-stack-list .fz-lic{color:#085229}
+.fz-stack-list .fz-nm{font:600 17px "Mona Sans",system-ui,sans-serif;fill:#1A1A1A}
+.fz-stack-list .fz-no{font:500 12px "Mona Sans",system-ui,sans-serif;fill:#999}
+.fz-stack-list .fz-ld{stroke:#C9CFCA;stroke-width:1;stroke-dasharray:2 3}
+.fz-stack-list .fz-pt{font:600 11px "Mona Sans",system-ui,sans-serif}
+.fz-stack-list .fz-base-t{font:600 12px "Mona Sans",system-ui,sans-serif;fill:#6EDC78;letter-spacing:.04em}
+.fz-sp{padding:32px}
+.fz-sp-top{display:flex;align-items:center;gap:18px;margin-bottom:24px}
+.fz-sp-ic{width:64px;height:64px;border-radius:20px;background:var(--mint);color:var(--forest);display:grid;place-items:center;flex:none}
+.fz-sp-ic svg.fz-ic{width:30px;height:30px}
+.fz-sp-top h3{font-size:32px;letter-spacing:-.03em;margin-bottom:6px}
+.fz-sp-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fz-sp-box{background:var(--card);border-radius:18px;padding:20px}
+.fz-sp-box small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-bottom:8px}
+.fz-sp-box p{margin:0;color:var(--ink);font-size:16px;line-height:1.45}
+.fz-sp-box.fz-fee{background:#EAFBEB}
+.fz-sp-box.fz-fee small{color:var(--forest)}
+.fz-sp-fade{transition:opacity .25s}
+.fz-sp-fade.fz-swap{opacity:0}
+.fz-ff{display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr auto;align-items:start;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.fz-ff-n{display:flex;flex-direction:column;align-items:center;gap:8px;width:84px;text-align:center}
+.fz-ff-n small{font-size:12px;line-height:1.25}
+.fz-ff-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:700}
+.fz-ff-ic.fz-coin{background:var(--green-d);color:#fff;border-color:var(--green-d);font-size:18px}
+.fz-ff-ic.fz-dark{background:var(--ink);color:var(--mint);border-color:var(--ink)}
+.fz-ff-c{height:2px;margin-top:22px;background:#DADADA;position:relative}
+.fz-ff-c::after{content:"";position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--green-d);animation:fz-travel 1.8s linear infinite}
+.fz-ff-c:nth-of-type(4)::after{animation-delay:.6s}
+.fz-ff-c:nth-of-type(6)::after{animation-delay:1.2s}
+@keyframes fz-travel{from{left:0;opacity:0}
+15%{opacity:1}
+85%{opacity:1}
+to{left:calc(100% - 8px);opacity:0}}
+@media(max-width:900px){.fz-stack-grid{grid-template-columns:1fr}
+.fz-sp{padding:22px 18px}
+.fz-sp-cols{grid-template-columns:1fr}
+.fz-ff-n{width:64px}
+.fz-ff-n small{font-size:11px}}
+.fz-fwgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center}
+.fz-fw{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:680/640}
+.fz-fw-ring{position:absolute;inset:0;width:100%;height:100%}
+.fz-fw-node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:160px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow)}
+.fz-fw-node .fz-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.fz-fw-ic{width:32px;height:32px;border-radius:10px;background:var(--mint);color:var(--forest);display:grid;place-items:center;flex:none}
+.fz-fw-ic svg.fz-ic{width:18px;height:18px}
+.fz-fw-ic.fz-dark{background:var(--ink);color:var(--mint)}
+.fz-fw-node .fz-n{font-size:11px;font-weight:600;color:var(--muted)}
+.fz-fw-node b{display:block;color:var(--ink);font-size:14px;line-height:1.2;font-weight:600}
+.fz-fw-node small{display:block;font-size:12px;line-height:1.35;margin-top:3px}
+.fz-fw-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:154px;height:154px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D9FFDD 0%,#B4F9BA 45%,#6EDC78 100%);border:5px solid #fff;box-shadow:0 18px 44px rgba(47,179,68,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--forest)}
+.fz-fw-core svg.fz-mark{width:18px;height:21px;color:var(--forest);margin-bottom:2px}
+.fz-fw-core b{font-size:40px;line-height:1;letter-spacing:-.04em;color:var(--forest);font-weight:600}
+.fz-fw-core span{font-size:11.5px;line-height:1.25;max-width:108px;margin:3px 0 6px;color:#0B3D20}
+.fz-fw-core .fz-pill{height:20px;font-size:11px}
+.fz-fw-loop{display:none}
+.fz-tok{padding:28px}
+.fz-tok .fz-k{font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-weight:600;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.fz-supply-figs{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.fz-supply-figs b{font-size:46px;font-weight:600;color:var(--ink);letter-spacing:-.04em;line-height:1}
+.fz-supply-figs span{font-size:15px}
+.fz-sbar{position:relative;height:22px;border-radius:8px;margin-top:22px;background:repeating-linear-gradient(135deg,#E2E2E2 0 6px,#ECECEC 6px 12px)}
+.fz-sbar .fz-fill{position:absolute;left:0;top:0;bottom:0;width:98.25%;border-radius:8px 0 0 8px;background:linear-gradient(90deg,#B4F9BA,#2FB344);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.fz-js .fz-sbar:not(.fz-in) .fz-fill{width:0}
+.fz-js .fz-sbar.fz-in .fz-fill{width:98.25%}
+.fz-sbar .fz-res{position:absolute;left:98.25%;right:0;top:0;bottom:0;background:repeating-linear-gradient(135deg,#085229 0 2px,#B4F9BA 2px 4px)}
+.fz-skey{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:12.5px;color:var(--body)}
+.fz-skey span{display:inline-flex;align-items:center;gap:7px}
+.fz-skey i{width:12px;height:12px;border-radius:3px;background:linear-gradient(90deg,#B4F9BA,#2FB344)}
+.fz-skey i.fz-r{background:repeating-linear-gradient(135deg,#085229 0 2px,#B4F9BA 2px 4px)}
+.fz-supply-figs .fz-pill{align-self:center}
+.fz-sbar .fz-cap{position:absolute;right:0;top:-8px;bottom:-8px;width:3px;background:var(--ink);border-radius:2px}
+.fz-sbar .fz-cap::after{content:"Hard cap";position:absolute;right:8px;top:-20px;font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap}
+.fz-sscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px}
+.fz-spec{list-style:none;margin:18px 0 0;padding:0}
+.fz-spec li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #EDEDEB;font-size:14px;align-items:center}
+.fz-spec li:last-child{border-bottom:0}
+.fz-spec li span:last-child{color:var(--ink);font-weight:600;text-align:right;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.fz-gchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.fz-gchip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--ink);background:var(--card);padding:6px 11px;border-radius:99px}
+.fz-gchip svg.fz-ic{width:15px;height:15px;color:var(--green-d)}
+.fz-tok-cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.fz-tok-cta .fz-tiny{font-size:12px;color:var(--muted);flex:1;min-width:160px}
+@media(max-width:1000px){.fz-fwgrid{grid-template-columns:1fr}}
+@media(max-width:900px){.fz-fw{aspect-ratio:auto;display:flex;flex-direction:column;gap:12px;max-width:440px}
+.fz-fw-ring{display:none}
+.fz-fw-core{position:relative;left:auto;top:auto;transform:none;margin:0 auto 8px}
+.fz-fw-node{position:relative;left:auto;top:auto;transform:none;width:auto}
+.fz-fw-node+.fz-fw-node::before{content:"";position:absolute;left:30px;top:-13px;width:2px;height:12px;background:var(--green-d)}
+.fz-fw-loop{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;color:var(--forest)}
+.fz-tok{padding:22px 18px}}
+.fz-segs{display:inline-flex;gap:4px;background:#fff;border:1px solid var(--line);padding:4px;border-radius:99px;margin-bottom:16px;flex-wrap:wrap}
+.fz-seg-btn{all:unset;cursor:pointer;padding:9px 16px;border-radius:99px;font-size:14px;font-weight:500;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.fz-seg-btn svg.fz-ic{width:17px;height:17px}
+.fz-flowcard{padding:34px;border-radius:var(--r-lg);background:linear-gradient(180deg,#F7FEF8,#fff);border:1px solid var(--line)}
+.fz-flowcard .fz-pay-pane{display:none}
+.fz-flow{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr) 70px minmax(0,1.35fr);align-items:center}
+.fz-fnode{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.fz-fnode.fz-hub{text-align:center;border:2px solid var(--ink)}
+.fz-f-ic{width:44px;height:44px;border-radius:14px;background:var(--mint);color:var(--forest);display:grid;place-items:center;margin-bottom:12px}
+.fz-fnode.fz-hub .fz-f-ic{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--mint);margin:0 auto 12px}
+.fz-fnode b{display:block;color:var(--ink);font-size:17px;line-height:1.2}
+.fz-fnode small{display:block;font-size:13px;line-height:1.35;margin-top:4px}
+.fz-fnode .fz-amt{display:block;font-size:34px;font-weight:600;color:var(--ink);letter-spacing:-.03em;margin-top:6px}
+.fz-tap{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:12px;font-weight:600;color:var(--forest);background:var(--mint);padding:5px 10px;border-radius:99px}
+.fz-tap svg.fz-ic{width:14px;height:14px}
+.fz-conn{position:relative;height:2px;margin:0 6px;background-image:linear-gradient(90deg,var(--green-d) 50%,transparent 50%);background-size:12px 2px;animation:fz-march .6s linear infinite}
+.fz-conn::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:8px solid var(--green-d);border-right:0}
+.fz-conn em{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:600;color:var(--forest);white-space:nowrap}
+@keyframes fz-march{to{background-position:12px 0}}
+@keyframes fz-marchv{to{background-position:0 12px}}
+.fz-rows{display:grid;gap:8px}
+.fz-row{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink)}
+.fz-row .fz-av{width:30px;height:30px;border-radius:50%;background:var(--card);display:grid;place-items:center;color:var(--ink);flex:none}
+.fz-row .fz-av svg.fz-ic{width:16px;height:16px}
+.fz-row .fz-grow{flex:1}
+.fz-cur{font-size:12px;font-weight:600;padding:3px 8px;border-radius:8px;background:var(--ink);color:#fff}
+.fz-rows-foot{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fz-rows-foot span{display:inline-flex;align-items:center;gap:4px;background:var(--card);padding:3px 8px;border-radius:8px;color:var(--ink);font-weight:500}
+.fz-splitbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-bottom:14px}
+.fz-splitbar i{flex:0 0 var(--w);background:var(--c)}
+.fz-sw{width:10px;height:10px;border-radius:3px;flex:none}
+.fz-memo{display:inline-block;margin-top:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:var(--card);border-radius:8px;padding:4px 8px;color:var(--ink)}
+.fz-limit{height:8px;border-radius:4px;background:var(--card);margin-top:14px;overflow:hidden}
+.fz-limit i{display:block;height:100%;width:var(--p);background:var(--green-d);border-radius:4px}
+.fz-limit-l{font-size:12px;margin-top:6px}
+.fz-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.fz-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);padding:9px 14px;border-radius:99px;font-size:14px;font-weight:500;color:var(--ink)}
+.fz-chip svg.fz-ic{width:16px;height:16px;color:var(--green-d)}
+.fz-ok{color:var(--green-d)}
+@media(max-width:860px){.fz-flowcard{padding:18px}
+.fz-flow{grid-template-columns:1fr}
+.fz-conn{width:2px;height:44px;margin:4px auto;background-image:linear-gradient(180deg,var(--green-d) 50%,transparent 50%);background-size:2px 12px;animation:fz-marchv .6s linear infinite}
+.fz-conn::after{right:auto;left:-5px;top:auto;bottom:-4px;border:6px solid transparent;border-top:8px solid var(--green-d);border-bottom:0}
+.fz-conn em{bottom:auto;top:50%;left:14px;transform:translateY(-50%)}}
+.fz-lanes{background:var(--night);color:#A3AFA6;border-radius:var(--r-lg);padding:26px 30px}
+.fz-lane{display:grid;grid-template-columns:200px 1fr 92px;gap:20px;align-items:center;padding:14px 0}
+.fz-lane+.fz-lane{border-top:1px solid var(--night-line)}
+.fz-lane-l b{display:block;color:#fff;font-size:16px}
+.fz-lane-l small{font-size:13px}
+.fz-track{position:relative;height:36px;overflow:hidden;border-radius:10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%);mask-image:linear-gradient(90deg,transparent,#000 18%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' preserveAspectRatio='xMinYMid meet'%3E%3Crect x='.5' y='3.5' width='29' height='29' rx='7.5' fill='%232FB344' stroke='%236EDC78'/%3E%3C/svg%3E") right 0 top 0/var(--s) 36px repeat-x;animation:fz-lane var(--d) linear infinite}
+.fz-track.fz-pend::after{content:"";position:absolute;top:0;right:0;bottom:0;width:calc(var(--s) * 2);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' preserveAspectRatio='xMinYMid meet'%3E%3Crect x='.5' y='3.5' width='29' height='29' rx='7.5' fill='%232A332D' stroke='%233A463E'/%3E%3C/svg%3E") right 0 top 0/var(--s) 36px repeat-x;animation:fz-lane var(--d) linear infinite}
+@keyframes fz-lane{from{background-position:right 0 top 0}
+to{background-position:right var(--s) top 0}}
+.fz-blk{position:absolute;left:0;top:3px;width:30px;height:30px;border-radius:8px;background:#2A332D;border:1px solid #3A463E;transition:background .4s,border-color .4s;will-change:transform}
+.fz-blk.fz-final{background:var(--green-d);border-color:var(--green)}
+.fz-lane-m{text-align:right}
+.fz-lane-m b{display:block;font-size:26px;color:#fff;letter-spacing:-.03em;line-height:1}
+.fz-lane-m small{font-size:12px}
+.fz-lane.fz-hl .fz-lane-m b{color:var(--green)}
+.fz-lanes-key{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13px}
+.fz-lanes-key span{display:inline-flex;align-items:center;gap:8px}
+.fz-lanes-key i{width:14px;height:14px;border-radius:4px;background:#2A332D;border:1px solid #3A463E}
+.fz-lanes-key i.fz-f{background:var(--green-d);border-color:var(--green)}
+.fz-up{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.fz-up-col h4{margin:0 0 10px}
+.fz-up-list{display:grid;gap:8px}
+.fz-urow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.fz-urow .fz-ui{width:36px;height:36px;border-radius:10px;background:#EAF8EC;color:var(--forest);display:grid;place-items:center;flex:none}
+.fz-urow .fz-ui svg.fz-ic{width:18px;height:18px}
+.fz-urow b{display:block;font-size:14px;color:var(--ink);line-height:1.25}
+.fz-urow small{display:block;font-size:12px;line-height:1.3}
+@media(max-width:900px){.fz-lane{grid-template-columns:1fr 70px;gap:10px}
+.fz-lane .fz-track{grid-column:1/-1;grid-row:2}
+.fz-lanes{padding:18px}
+.fz-up{grid-template-columns:1fr}}
+.fz-up-link{margin:22px 0 0;font-size:15px}
+.fz-lnk{all:unset;cursor:pointer;color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.fz-lnk:focus-visible{outline:2px solid var(--green-d);outline-offset:2px}
+.fz-tk-token{--c:#2FB344;--ct:#E2F7E5;--ci:#1E8A33}
+.fz-tk-apps{--c:#1A1A1A;--ct:#ECECEC;--ci:#1A1A1A}
+.fz-tk-contracts{--c:#7C5CFF;--ct:#EEEAFF;--ci:#5B3FD1}
+.fz-tk-chain{--c:#F5A524;--ct:#FEF1D6;--ci:#A86A00}
+.fz-rm-tools{margin-bottom:16px}
+.fz-filters{display:flex;flex-wrap:wrap;gap:8px}
+.fz-flt{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap}
+.fz-flt i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+:where(.fz-root) [data-t]{transition:opacity .25s}
+.fz-rm-live{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-bottom:30px}
+.fz-rm-live-h{margin:0;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.fz-rm-live-h svg.fz-ic{width:16px;height:16px;padding:3px;border-radius:50%;background:var(--green-d);color:#fff;stroke-width:2.6}
+.fz-rm-live ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.fz-rm-live li{display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:1.3;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px 7px 11px}
+.fz-rm-live li i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.fz-rm-live li b{color:var(--ink);font-weight:600}
+.fz-rm-phases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 16px;align-items:stretch}
+.fz-phase{position:relative;padding-top:34px;min-width:0;display:flex}
+.fz-phase::before{content:"";position:absolute;top:9px;left:0;right:-16px;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,#B9C0BB 0 8px,transparent 8px 14px)}
+.fz-phase:last-child::before{right:0;-webkit-mask:linear-gradient(90deg,#000 50%,transparent);mask:linear-gradient(90deg,#000 50%,transparent)}
+.fz-ph-now::before{background:var(--green-d)}
+.fz-rail-dot{position:absolute;top:2px;left:24px;width:17px;height:17px;border-radius:50%;background:var(--card);border:3px solid #B9C0BB;box-sizing:border-box;z-index:1}
+.fz-ph-now .fz-rail-dot{background:var(--green-d);border-color:var(--card);box-shadow:0 0 0 2px var(--green-d);color:rgba(47,179,68,.45);animation:fz-pulse 2s ease-out infinite}
+.fz-ph-in{flex:1;min-width:0;padding:22px 18px 18px;border-radius:var(--r-lg);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.fz-ph-beyond .fz-ph-in{background:linear-gradient(180deg,#fff 0%,#EFFCF1 100%);border:1.5px dashed #BFE6C4;box-shadow:none}
+.fz-ph-step{margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.fz-here,.fz-st-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}
+.fz-here{background:var(--mint);color:var(--forest)}
+.fz-here::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green-d)}
+.fz-st-tag{background:var(--card);color:var(--body)}
+.fz-ph-date{margin:10px 0 0;font-family:"Instrument Serif",Georgia,serif;font-size:44px;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.fz-phase h3{font-size:18px;line-height:1.2;margin:8px 0 18px;min-height:2.4em}
+.fz-it-b{align-items:flex-start}
+.fz-it-n{padding-top:5px}
+.fz-pl{margin-top:8px}
+.fz-meter{display:flex;gap:3px;height:6px}
+.fz-meter i{flex:1;border-radius:2px;background:#E3E7E4}
+.fz-meter i.fz-on{background:var(--green-d)}
+.fz-meter-t{margin:9px 0 0;display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.3}
+.fz-meter-t svg.fz-ic{width:15px;height:15px;color:#E0573A}
+.fz-meter-t b{color:var(--ink);font-weight:600}
+.fz-items{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:6px}
+.fz-ph-now .fz-items{border-color:rgba(255,255,255,.12)}
+.fz-pilot{margin:20px 0 -8px;padding-top:18px;border-top:1px solid var(--line);display:grid;gap:2px;font-size:13px}
+.fz-pilot b{font-size:15px;color:var(--ink);font-weight:600}
+.fz-pilot+.fz-items{border-top:0}
+.fz-lt{display:block;font-size:12px;font-weight:600;color:var(--ci);margin-bottom:2px}
+.fz-ph-now .fz-lt{color:var(--ci)}
+.fz-it{border-radius:12px;background:var(--card);transition:background .2s}
+.fz-it-b{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:6px 12px 6px 6px;font-size:14px;font-weight:500;line-height:1.25;color:var(--ink)}
+.fz-it-b .fz-si{width:28px;height:28px;border-radius:8px;background:var(--ct);color:var(--ci);display:grid;place-items:center;flex:none}
+.fz-it-b .fz-si svg.fz-ic{width:15px;height:15px}
+.fz-it-n{flex:1;min-width:0}
+.fz-pl{position:relative;width:12px;height:12px;flex:none;opacity:.45;transition:transform .2s,opacity .2s}
+.fz-pl::before,.fz-pl::after{content:"";position:absolute;left:0;top:5px;width:12px;height:2px;border-radius:1px;background:currentColor}
+.fz-pl::after{transform:rotate(90deg)}
+.fz-it:hover{background:#EDEFEC}
+.fz-it:hover .fz-pl{opacity:1}
+.fz-it details[open]>.fz-it-b .fz-pl{transform:rotate(45deg);opacity:1}
+.fz-it:has(details[open]){background:var(--ct)}
+.fz-it-b:focus-visible{outline:2px solid var(--green-d);outline-offset:0;border-radius:12px}
+.fz-it-d{margin:0;padding:0 12px 12px 44px;font-size:13.5px;line-height:1.45;color:var(--body)}
+.fz-ph-beyond .fz-it{background:rgba(255,255,255,.7)}
+.fz-ph-now .fz-ph-in{background:var(--ink);border-color:var(--ink);box-shadow:0 18px 40px rgba(8,82,41,.22)}
+.fz-ph-now .fz-pilot{border-color:rgba(255,255,255,.12)}
+.fz-ph-now .fz-ph-step,.fz-ph-now .fz-ph-now .fz-ph-date,.fz-ph-now h3,.fz-ph-now .fz-meter-t b,.fz-ph-now .fz-it-b{color:#fff}
+.fz-ph-now .fz-ph-date{color:var(--mint)}
+.fz-ph-now .fz-meter-t{color:#B9C3BC}
+.fz-ph-now .fz-meter i{background:rgba(255,255,255,.14)}
+.fz-ph-now .fz-meter i.fz-on{background:var(--mint)}
+.fz-ph-now .fz-meter-t svg.fz-ic{color:#FF8E6E}
+.fz-ph-now .fz-it{background:rgba(255,255,255,.07)}
+.fz-ph-now .fz-it:hover{background:rgba(255,255,255,.12)}
+.fz-ph-now .fz-it-d{color:#C6CEC8}
+.fz-ph-now .fz-tk-token{--ct:rgba(110,220,120,.18);--ci:#8EF097}
+.fz-ph-now .fz-tk-apps{--c:#F2F2F2;--ct:rgba(255,255,255,.14);--ci:#fff}
+.fz-ph-now .fz-tk-contracts{--ct:rgba(124,92,255,.28);--ci:#C4B6FF}
+.fz-ph-now .fz-tk-chain{--ct:rgba(245,165,36,.22);--ci:#FFCB73}
+.fz-ph-now .fz-it:has(details[open]){background:rgba(255,255,255,.14)}
+@media(max-width:1060px){.fz-rm-phases{grid-template-columns:1fr;grid-template-rows:none;gap:0}
+.fz-phase{display:block;padding:0 0 22px 36px}
+.fz-phase::before{top:24px;bottom:-24px;left:7px;right:auto;width:3px;height:auto;background:repeating-linear-gradient(180deg,#B9C0BB 0 8px,transparent 8px 14px)}
+.fz-phase:last-child::before{bottom:40%;right:auto;-webkit-mask:linear-gradient(180deg,#000 50%,transparent);mask:linear-gradient(180deg,#000 50%,transparent)}
+.fz-ph-now::before{background:var(--green-d)}
+.fz-rail-dot{top:24px;left:0}
+.fz-phase{display:flex}
+.fz-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fz-phase h3{min-height:0}}
+@media(max-width:620px){.fz-filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -24px;padding:2px 24px;scrollbar-width:none}
+.fz-filters::-webkit-scrollbar{display:none}
+.fz-items{grid-template-columns:1fr}
+.fz-ph-in{padding:18px 14px 14px}
+.fz-phase{padding-left:28px}
+.fz-ph-date{font-size:38px}
+.fz-rm-live li{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.fz-ph-now .fz-rail-dot{animation:none}}
+.fz-vh-radio{position:absolute;top:0;left:0;width:1px;height:1px;margin:0;padding:0;opacity:0;pointer-events:none}
+.fz-vh-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fz-stack-grid,.fz-rm{position:relative}
+:where(.fz-root) label.fz-btn,:where(.fz-root) label.fz-xp-tab,:where(.fz-root) label.fz-xp-go,:where(.fz-root) label.fz-lnk,:where(.fz-root) label.fz-seg-btn,:where(.fz-root) label.fz-flt{cursor:pointer;margin:0;-webkit-user-select:none;user-select:none}
+#fz-t-why:checked~* #why,#fz-t-stack:checked~* #stack,#fz-t-flywheel:checked~* #flywheel,#fz-t-payments:checked~* #payments,#fz-t-chain:checked~* #chain,#fz-t-roadmap:checked~* #roadmap{display:block;animation:fz-panelUp .45s cubic-bezier(.2,.7,.2,1)}
+#fz-t-why:checked~* .fz-xp-tab[for="fz-t-why"],#fz-t-stack:checked~* .fz-xp-tab[for="fz-t-stack"],#fz-t-flywheel:checked~* .fz-xp-tab[for="fz-t-flywheel"],#fz-t-payments:checked~* .fz-xp-tab[for="fz-t-payments"],#fz-t-chain:checked~* .fz-xp-tab[for="fz-t-chain"],#fz-t-roadmap:checked~* .fz-xp-tab[for="fz-t-roadmap"]{background:var(--ink);color:#fff}
+#fz-t-why:checked~* .fz-xp-tab[for="fz-t-why"] svg.fz-ic,#fz-t-stack:checked~* .fz-xp-tab[for="fz-t-stack"] svg.fz-ic,#fz-t-flywheel:checked~* .fz-xp-tab[for="fz-t-flywheel"] svg.fz-ic,#fz-t-payments:checked~* .fz-xp-tab[for="fz-t-payments"] svg.fz-ic,#fz-t-chain:checked~* .fz-xp-tab[for="fz-t-chain"] svg.fz-ic,#fz-t-roadmap:checked~* .fz-xp-tab[for="fz-t-roadmap"] svg.fz-ic{color:var(--mint)}
+#fz-t-why:focus-visible~* .fz-xp-tab[for="fz-t-why"],#fz-t-stack:focus-visible~* .fz-xp-tab[for="fz-t-stack"],#fz-t-flywheel:focus-visible~* .fz-xp-tab[for="fz-t-flywheel"],#fz-t-payments:focus-visible~* .fz-xp-tab[for="fz-t-payments"],#fz-t-chain:focus-visible~* .fz-xp-tab[for="fz-t-chain"],#fz-t-roadmap:focus-visible~* .fz-xp-tab[for="fz-t-roadmap"]{outline:2px solid var(--green-d);outline-offset:-2px}
+.fz-stack-hit{position:absolute;left:3%;width:97%;height:6.64%;cursor:pointer;transition:top .35s cubic-bezier(.2,.7,.2,1)}
+.fz-h0{top:72.35%}
+.fz-h1{top:65.71%}
+.fz-h2{top:59.07%}
+.fz-h3{top:52.43%}
+.fz-h4{top:45.8%}
+.fz-h5{top:39.16%}
+.fz-h6{top:32.52%}
+.fz-stack-list:has(.fz-h0:hover) .fz-L0 .fz-top,.fz-stack-list:has(.fz-h1:hover) .fz-L1 .fz-top,.fz-stack-list:has(.fz-h2:hover) .fz-L2 .fz-top,.fz-stack-list:has(.fz-h3:hover) .fz-L3 .fz-top,.fz-stack-list:has(.fz-h4:hover) .fz-L4 .fz-top,.fz-stack-list:has(.fz-h5:hover) .fz-L5 .fz-top,.fz-stack-list:has(.fz-h6:hover) .fz-L6 .fz-top{fill:#fff}
+#fz-s0:checked~* .fz-L0 .fz-top,#fz-s1:checked~* .fz-L1 .fz-top,#fz-s2:checked~* .fz-L2 .fz-top,#fz-s3:checked~* .fz-L3 .fz-top,#fz-s4:checked~* .fz-L4 .fz-top,#fz-s5:checked~* .fz-L5 .fz-top,#fz-s6:checked~* .fz-L6 .fz-top{fill:#1A1A1A;stroke:#1A1A1A}
+#fz-s0:checked~* .fz-L0 .fz-sl,#fz-s1:checked~* .fz-L1 .fz-sl,#fz-s2:checked~* .fz-L2 .fz-sl,#fz-s3:checked~* .fz-L3 .fz-sl,#fz-s4:checked~* .fz-L4 .fz-sl,#fz-s5:checked~* .fz-L5 .fz-sl,#fz-s6:checked~* .fz-L6 .fz-sl{fill:#2E2E2E;stroke:#2E2E2E}
+#fz-s0:checked~* .fz-L0 .fz-sr,#fz-s1:checked~* .fz-L1 .fz-sr,#fz-s2:checked~* .fz-L2 .fz-sr,#fz-s3:checked~* .fz-L3 .fz-sr,#fz-s4:checked~* .fz-L4 .fz-sr,#fz-s5:checked~* .fz-L5 .fz-sr,#fz-s6:checked~* .fz-L6 .fz-sr{fill:#0E0E0E;stroke:#0E0E0E}
+#fz-s0:checked~* .fz-L0 .fz-lic,#fz-s1:checked~* .fz-L1 .fz-lic,#fz-s2:checked~* .fz-L2 .fz-lic,#fz-s3:checked~* .fz-L3 .fz-lic,#fz-s4:checked~* .fz-L4 .fz-lic,#fz-s5:checked~* .fz-L5 .fz-lic,#fz-s6:checked~* .fz-L6 .fz-lic{color:#B4F9BA}
+#fz-s0:checked~* .fz-L0 .fz-nm,#fz-s1:checked~* .fz-L1 .fz-nm,#fz-s2:checked~* .fz-L2 .fz-nm,#fz-s3:checked~* .fz-L3 .fz-nm,#fz-s4:checked~* .fz-L4 .fz-nm,#fz-s5:checked~* .fz-L5 .fz-nm,#fz-s6:checked~* .fz-L6 .fz-nm{font-weight:700}
+#fz-s0:checked~* .fz-L0 .fz-ld,#fz-s1:checked~* .fz-L1 .fz-ld,#fz-s2:checked~* .fz-L2 .fz-ld,#fz-s3:checked~* .fz-L3 .fz-ld,#fz-s4:checked~* .fz-L4 .fz-ld,#fz-s5:checked~* .fz-L5 .fz-ld,#fz-s6:checked~* .fz-L6 .fz-ld{stroke:#1A1A1A;stroke-dasharray:none}
+#fz-s0:focus-visible~* .fz-L0 .fz-top,#fz-s1:focus-visible~* .fz-L1 .fz-top,#fz-s2:focus-visible~* .fz-L2 .fz-top,#fz-s3:focus-visible~* .fz-L3 .fz-top,#fz-s4:focus-visible~* .fz-L4 .fz-top,#fz-s5:focus-visible~* .fz-L5 .fz-top,#fz-s6:focus-visible~* .fz-L6 .fz-top{stroke:#2FB344;stroke-width:3}
+#fz-s0:checked~* .fz-L0,#fz-s1:checked~* .fz-L1,#fz-s2:checked~* .fz-L2,#fz-s3:checked~* .fz-L3,#fz-s4:checked~* .fz-L4,#fz-s5:checked~* .fz-L5,#fz-s6:checked~* .fz-L6{transform:translateY(-4px)}
+#fz-s0:checked~* .fz-L1,#fz-s0:checked~* .fz-L2,#fz-s0:checked~* .fz-L3,#fz-s0:checked~* .fz-L4,#fz-s0:checked~* .fz-L5,#fz-s0:checked~* .fz-L6,#fz-s1:checked~* .fz-L2,#fz-s1:checked~* .fz-L3,#fz-s1:checked~* .fz-L4,#fz-s1:checked~* .fz-L5,#fz-s1:checked~* .fz-L6,#fz-s2:checked~* .fz-L3,#fz-s2:checked~* .fz-L4,#fz-s2:checked~* .fz-L5,#fz-s2:checked~* .fz-L6,#fz-s3:checked~* .fz-L4,#fz-s3:checked~* .fz-L5,#fz-s3:checked~* .fz-L6,#fz-s4:checked~* .fz-L5,#fz-s4:checked~* .fz-L6,#fz-s5:checked~* .fz-L6{transform:translateY(-58px)}
+#fz-s0:checked~* .fz-h0{top:71.46%}
+#fz-s1:checked~* .fz-h1{top:64.82%}
+#fz-s0:checked~* .fz-h1{top:52.88%}
+#fz-s2:checked~* .fz-h2{top:58.19%}
+#fz-s0:checked~* .fz-h2,#fz-s1:checked~* .fz-h2{top:46.24%}
+#fz-s3:checked~* .fz-h3{top:51.55%}
+#fz-s0:checked~* .fz-h3,#fz-s1:checked~* .fz-h3,#fz-s2:checked~* .fz-h3{top:39.6%}
+#fz-s4:checked~* .fz-h4{top:44.91%}
+#fz-s0:checked~* .fz-h4,#fz-s1:checked~* .fz-h4,#fz-s2:checked~* .fz-h4,#fz-s3:checked~* .fz-h4{top:32.96%}
+#fz-s5:checked~* .fz-h5{top:38.27%}
+#fz-s0:checked~* .fz-h5,#fz-s1:checked~* .fz-h5,#fz-s2:checked~* .fz-h5,#fz-s3:checked~* .fz-h5,#fz-s4:checked~* .fz-h5{top:26.33%}
+#fz-s6:checked~* .fz-h6{top:31.64%}
+#fz-s0:checked~* .fz-h6,#fz-s1:checked~* .fz-h6,#fz-s2:checked~* .fz-h6,#fz-s3:checked~* .fz-h6,#fz-s4:checked~* .fz-h6,#fz-s5:checked~* .fz-h6{top:19.69%}
+.fz-sp-pane{display:none}
+#fz-s0:checked~* .fz-sp-pane[data-i="0"],#fz-s1:checked~* .fz-sp-pane[data-i="1"],#fz-s2:checked~* .fz-sp-pane[data-i="2"],#fz-s3:checked~* .fz-sp-pane[data-i="3"],#fz-s4:checked~* .fz-sp-pane[data-i="4"],#fz-s5:checked~* .fz-sp-pane[data-i="5"],#fz-s6:checked~* .fz-sp-pane[data-i="6"]{display:block;animation:fz-panelUp .3s ease}
+.fz-ff-ic .fz-ffv{display:none}
+#fz-s0:checked~* .fz-ffv[data-i="0"],#fz-s1:checked~* .fz-ffv[data-i="1"],#fz-s2:checked~* .fz-ffv[data-i="2"],#fz-s3:checked~* .fz-ffv[data-i="3"],#fz-s4:checked~* .fz-ffv[data-i="4"],#fz-s5:checked~* .fz-ffv[data-i="5"],#fz-s6:checked~* .fz-ffv[data-i="6"]{display:block}
+@keyframes fz-panelUp{from{transform:translateY(10px)}
+to{transform:none}}
+#fz-p-payouts:checked~* #p-payouts,#fz-p-market:checked~* #p-market,#fz-p-agents:checked~* #p-agents{display:block}
+#fz-p-payouts:checked~* .fz-seg-btn[for="fz-p-payouts"],#fz-p-market:checked~* .fz-seg-btn[for="fz-p-market"],#fz-p-agents:checked~* .fz-seg-btn[for="fz-p-agents"]{background:var(--mint);color:var(--forest)}
+#fz-p-payouts:focus-visible~* .fz-seg-btn[for="fz-p-payouts"],#fz-p-market:focus-visible~* .fz-seg-btn[for="fz-p-market"],#fz-p-agents:focus-visible~* .fz-seg-btn[for="fz-p-agents"]{outline:2px solid var(--green-d);outline-offset:2px}
+#fz-f-token:checked~* [data-t]:not([data-t="token"]),#fz-f-apps:checked~* [data-t]:not([data-t="apps"]),#fz-f-contracts:checked~* [data-t]:not([data-t="contracts"]),#fz-f-chain:checked~* [data-t]:not([data-t="chain"]){opacity:.2}
+#fz-f-all:checked~* .fz-flt[for="fz-f-all"],#fz-f-token:checked~* .fz-flt[for="fz-f-token"],#fz-f-apps:checked~* .fz-flt[for="fz-f-apps"],#fz-f-contracts:checked~* .fz-flt[for="fz-f-contracts"],#fz-f-chain:checked~* .fz-flt[for="fz-f-chain"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#fz-f-all:focus-visible~* .fz-flt[for="fz-f-all"],#fz-f-token:focus-visible~* .fz-flt[for="fz-f-token"],#fz-f-apps:focus-visible~* .fz-flt[for="fz-f-apps"],#fz-f-contracts:focus-visible~* .fz-flt[for="fz-f-contracts"],#fz-f-chain:focus-visible~* .fz-flt[for="fz-f-chain"]{outline:2px solid var(--green-d);outline-offset:2px}
+.fz-it-b{list-style:none}
+.fz-it-b::-webkit-details-marker{display:none}
+.fz-cta{background:linear-gradient(180deg,var(--card) 0%,#B4F9BA 100%);padding:8px 0 88px}
+.fz-wp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;background:#000;color:#B9C4BB;border-radius:32px;padding:40px 44px}
+.fz-wp h2{color:#fff;font-size:clamp(28px,3.4vw,42px)}
+.fz-wp .fz-eyebrow{color:var(--mint)}
+.fz-wp .fz-eyebrow::before{background:var(--mint)}
+.fz-wp-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.fz-wp-list span{display:inline-flex;align-items:center;gap:8px;background:#151815;border:1px solid #2A302B;color:#fff;padding:7px 12px;border-radius:99px;font-size:13px}
+.fz-wp-list svg.fz-ic{width:15px;height:15px;color:var(--green)}
+.fz-wp-cta{display:flex;flex-direction:column;gap:10px;min-width:230px}
+.fz-wp-cta .fz-btn{justify-content:center}
+.fz-wp-cta .fz-btn-line{border-color:#fff;color:#fff}
+.fz-wp-cta .fz-btn-line:hover{background:#fff;color:#000}
+.fz-join{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.fz-jc{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:24px;padding:24px;text-decoration:none;color:var(--body);transition:transform .25s,box-shadow .25s;border:1px solid rgba(0,0,0,.05)}
+.fz-jc:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.fz-jc .fz-bi{width:44px;height:44px;border-radius:14px;background:var(--ink);color:var(--mint);display:grid;place-items:center}
+.fz-jc b{color:var(--ink);font-size:18px}
+.fz-jc small{font-size:14px;line-height:1.4;flex:1}
+.fz-jc .fz-go{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink)}
+.fz-jc .fz-go svg.fz-ic{width:16px;height:16px;transition:transform .2s}
+.fz-jc:hover .fz-go svg.fz-ic{transform:translateX(4px)}
+@media(max-width:960px){.fz-wp{grid-template-columns:1fr;padding:28px 22px}
+.fz-wp-cta{min-width:0;flex-direction:row;flex-wrap:wrap}
+.fz-join{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.fz-join{grid-template-columns:1fr}}
+@media(max-width:640px){.fz-wrap{padding:0 16px}
+.fz-card,.fz-flowcard{border-radius:22px}}
+@media (prefers-reduced-motion: reduce){:where(.fz-root) *,:where(.fz-root) *::before,:where(.fz-root) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.fz-js .fz-reveal{opacity:1;transform:none}}
+.fz-xp-bar{top:calc(var(--nav-h) + env(safe-area-inset-top,0px))}
+
+.nav_wrapper{position:absolute;top:0;left:0;right:0;z-index:60}
+.fz-root{display:block}
+:where(.fz-root) h4{line-height:1.3}
+.fz-root .fz-foot-note{margin:28px 0 0;font-size:12px;color:var(--muted);text-align:center}
+.fz-root .fz-hero{padding-top:212px}
+.fz-root .fz-xp{padding-bottom:64px}
+@media(max-width:991px){.fz-root .fz-hero{padding-top:136px}}
+@media(max-width:520px){.fz-root .fz-hero{padding-top:124px}}
+</style>
+<style>
+html,#fzr{margin:0}
+#fzr{background:#FFFFFF;overflow-x:hidden}
+.fz-root{--nav-h:70px}
+
+.fz-nav{position:fixed;top:0;left:0;right:0;z-index:50;height:calc(var(--nav-h) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);display:flex;align-items:center;background:transparent;transition:background .3s,box-shadow .3s}
+.fz-nav.fz-scrolled{background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.fz-nav .fz-wrap{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.fz-logo{display:flex;color:#010101}
+.fz-logo svg{width:96px;height:28px}
+.fz-nav-links{display:flex;gap:4px;background:#fff;border-radius:99px;padding:6px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.fz-nav-links a{font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:99px;transition:background .2s}
+.fz-nav-links a:hover,.fz-nav-links a.fz-on{background:var(--mint)}
+.fz-nav-right{display:flex;align-items:center;gap:18px}
+.fz-nav-right .fz-docs{font-size:15px;color:var(--ink);text-decoration:none}
+@media(max-width:960px){.fz-nav-links{display:none}}
+@media(max-width:520px){.fz-nav-right .fz-docs{display:none}}
+.fz-root .fz-hero{padding-top:150px}
+@media(max-width:900px){.fz-root .fz-hero{padding-top:120px}}
+.fz-site-foot{background:#fff;padding-block:40px;border-top:1px solid var(--line);font-size:14px}
+.fz-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+.fz-foot nav{display:flex;flex-wrap:wrap;gap:18px}
+.fz-foot nav a{text-decoration:none;color:var(--body)}
+.fz-foot nav a:hover{color:var(--ink)}
+.fz-wrap{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+@media(max-width:640px){.fz-wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+</style>
+</head>
+<body>
+<div class="fz-root">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="fuse-logo" viewBox="0 0 86 25"><use href="#fuse-mark" width="21" height="24.2"/><g fill="currentColor"><path d="M53.7509 6.17872H49.8362C49.6661 6.17872 49.5295 6.31629 49.5295 6.4864V13.9326C49.5295 14.885 49.3752 15.682 49.0654 16.3226C48.7556 16.9442 48.3303 17.4105 47.7885 17.7213C47.2467 18.0122 46.6271 18.1592 45.9309 18.1592C44.9239 18.1592 44.1405 17.8578 43.5797 17.2561C43.0379 16.6345 42.767 15.6715 42.767 14.3705V6.48745C42.767 6.31733 42.6294 6.17977 42.4603 6.17977H39.6167C39.5936 6.17557 39.5705 6.17347 39.5474 6.17347H33.8832V5.85845C33.8832 5.10028 34.0575 4.53743 34.4062 4.1678C34.7737 3.77927 35.2872 3.585 35.9445 3.585C36.2932 3.585 36.6219 3.63331 36.9316 3.73097C37.1227 3.79187 37.3107 3.87063 37.4735 3.95674C37.6362 4.04284 37.8379 3.96094 37.8998 3.78662L38.8785 1.07844C38.9289 0.937729 38.8722 0.780216 38.743 0.70566C38.3608 0.484091 37.9124 0.317127 37.3958 0.203717C36.7962 0.0682558 36.1672 0 35.5088 0C33.5745 0 32.0844 0.534495 31.0385 1.60349C29.9937 2.65252 29.4707 4.06174 29.4707 5.83009V6.17347H27.4252C27.2246 6.17347 27.0608 6.31103 27.0608 6.48115V9.36259C27.0608 9.53271 27.2236 9.67027 27.4252 9.67027H29.4707V21.552C29.4707 21.7221 29.6083 21.8597 29.7774 21.8597H33.6911C33.8601 21.8597 33.9977 21.7221 33.9977 21.552V9.67027H38.2379V15.0394C38.2379 16.6523 38.5183 17.9838 39.0801 19.0329C39.6419 20.063 40.4253 20.8306 41.4313 21.3357C42.4572 21.8408 43.6186 22.0939 44.9144 22.0939C46.1147 22.0939 47.2172 21.8219 48.2232 21.2769C48.8218 20.9482 49.3342 20.5282 49.7616 20.0199V21.552C49.7616 21.7221 49.8992 21.8597 50.0682 21.8597H53.7509C53.921 21.8597 54.0575 21.7221 54.0575 21.552V6.48745C54.0575 6.31733 53.92 6.17977 53.7509 6.17977V6.17872Z"/><path d="M66.9318 13.6396C66.3899 13.3088 65.7798 13.0568 65.1025 12.8814C64.4263 12.7071 63.7479 12.5801 63.0706 12.5023C62.4132 12.4047 61.8031 12.2986 61.2414 12.1821C60.6806 12.0655 60.2249 11.9101 59.8773 11.7158C59.5476 11.5216 59.3837 11.2307 59.3837 10.8411C59.3837 10.4137 59.6158 10.064 60.081 9.79207C60.5451 9.5201 61.2812 9.38463 62.2872 9.38463C63.0034 9.38463 63.7385 9.47179 64.4935 9.64716C65.1708 9.78262 65.8397 10.0304 66.5023 10.3896C66.6588 10.4736 66.852 10.4116 66.9276 10.251L68.1772 7.57323C68.2454 7.42727 68.1898 7.25085 68.0491 7.1742C67.3581 6.79721 66.5222 6.50424 65.5394 6.29737C64.4368 6.06425 63.3531 5.94769 62.2883 5.94769C60.7793 5.94769 59.4825 6.17136 58.3988 6.61765C57.3151 7.04609 56.4834 7.63834 55.9027 8.3965C55.3419 9.15466 55.0605 10.0283 55.0605 11.0196C55.0605 11.9132 55.2254 12.642 55.5541 13.2059C55.9027 13.7688 56.3574 14.2161 56.9181 14.5469C57.4799 14.8776 58.0984 15.1297 58.7757 15.305C59.453 15.4604 60.1209 15.5865 60.7783 15.6841C61.4556 15.7818 62.0751 15.8784 62.6359 15.975C63.1966 16.0727 63.6419 16.2186 63.9716 16.4129C64.3202 16.5882 64.4945 16.8602 64.4945 17.2288C64.4945 17.6761 64.2719 18.0258 63.8267 18.2778C63.4014 18.5299 62.6653 18.6569 61.6204 18.6569C60.6722 18.6569 59.7051 18.5215 58.718 18.2495C57.8769 17.9964 57.1313 17.6845 56.4802 17.3139C56.3238 17.2246 56.1253 17.2876 56.0497 17.4514L54.7959 20.1638C54.7297 20.3066 54.7833 20.4757 54.9167 20.5576C55.6045 20.9776 56.4939 21.3357 57.5849 21.6308C58.823 21.9416 60.1104 22.097 61.4451 22.097V22.0949C63.0118 22.0949 64.3381 21.8817 65.4218 21.4544C66.5243 21.027 67.3665 20.4442 67.9472 19.706C68.5279 18.9488 68.8177 18.0836 68.8177 17.1122C68.8177 16.2186 68.6434 15.4993 68.2948 14.9554C67.9462 14.3915 67.4915 13.9546 66.9307 13.6438L66.9318 13.6396Z"/><path d="M84.4976 9.73643C83.7814 8.51202 82.8048 7.57954 81.5657 6.93794C80.3466 6.27743 79.0308 5.94666 77.4441 5.94666C75.8574 5.94666 74.4346 6.29634 73.1776 6.99569C71.9196 7.6751 70.9231 8.62753 70.188 9.85194C69.4719 11.0564 69.1138 12.4656 69.1138 14.0197C69.1138 15.5739 69.4813 16.9642 70.2164 18.1875C70.9514 19.392 71.9868 20.3444 73.3215 21.0438C74.6761 21.7431 76.2428 22.0928 78.0238 22.0928V22.0949C79.4372 22.0949 80.6858 21.8807 81.7684 21.4544C82.7565 21.0469 83.5913 20.4851 84.2739 19.7711C84.3852 19.6545 84.3852 19.4697 84.276 19.35L82.2651 17.1606C82.1517 17.0377 81.9627 17.0293 81.8356 17.1396C81.3725 17.5438 80.8664 17.8547 80.3161 18.072C79.6966 18.3241 78.971 18.4511 78.1393 18.4511C77.211 18.4511 76.3982 18.2863 75.701 17.9555C75.0237 17.6058 74.4913 17.1101 74.1048 16.4696C73.9043 16.1105 73.7615 15.7209 73.6701 15.3029H85.2053C85.3628 15.3029 85.4952 15.1822 85.5099 15.0247C85.5204 14.9165 85.5309 14.8042 85.5403 14.6907C85.5603 14.4576 85.5697 14.2539 85.5697 14.0785C85.5697 12.3879 85.2116 10.9409 84.4955 9.73538L84.4976 9.73643ZM75.4122 9.91179C76.0118 9.56211 76.6996 9.38675 77.4735 9.38675C78.2474 9.38675 78.9248 9.56211 79.5055 9.91179C80.0862 10.2415 80.5408 10.7088 80.8695 11.3105C81.0879 11.7095 81.2318 12.1569 81.3053 12.6504H73.6176C73.6932 12.1653 73.836 11.7274 74.0481 11.3389C74.3779 10.7172 74.8315 10.2415 75.4122 9.91074V9.91179Z"/></g></symbol></defs></svg>
+<style>
+/* roadmap hero grid */
+.rm-grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(8,82,41,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(8,82,41,.06) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 75% 45%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse 60% 70% at 75% 45%,#000 10%,transparent 70%)}
+@media(max-width:900px){.rm-grid-bg{-webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 30%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 90% 60% at 50% 30%,#000 10%,transparent 72%)}}
+/* shared site menu */
+/* live menu bar */
+.mn-bar{position:fixed;top:0;left:0;right:0;z-index:60;padding-top:env(safe-area-inset-top,0px);height:calc(72px + env(safe-area-inset-top,0px));display:flex;align-items:center;transition:background .3s,box-shadow .3s}
+.mn-bar.scrolled{background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.mn-row{position:relative;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mn-logo{color:#010101}
+.mn-tops{display:flex;align-items:center;gap:2px;padding:5px;border-radius:99px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),inset 0 0 0 1px rgba(0,0,0,.04)}
+.mn-trigger,.mn-link{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 14px;border:0;border-radius:99px;background:transparent;font:500 14px "Mona Sans",ui-sans-serif,system-ui,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s}
+.mn-trigger:hover,.mn-link:hover,.mn-top.open .mn-trigger,.mn-top.on .mn-trigger{background:var(--mint)}
+.mn-trigger:focus-visible,.mn-link:focus-visible,.mn-item:focus-visible,.mn-burger:focus-visible,.mn-close:focus-visible{outline:2px solid var(--green-d);outline-offset:2px}
+.mn-chev{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.6;transition:transform .2s}
+.mn-top.open .mn-chev{transform:rotate(180deg)}
+.mn-right{display:flex;align-items:center;gap:18px}
+.mn-docs{font-size:15px;color:var(--ink);text-decoration:none}
+.mn-burger{display:none;width:42px;height:42px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08);align-items:center;justify-content:center;cursor:pointer}
+.mn-burger span,.mn-close span{position:relative;width:16px;height:2px;border-radius:2px;background:var(--ink)}
+.mn-burger span{box-shadow:0 -5px 0 var(--ink),0 5px 0 var(--ink)}
+
+/* dropdown panel */
+.mn-panel{position:absolute;left:50%;top:calc(100% + 12px);width:min(880px,calc(100vw - 32px));display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:8px;padding:10px;border-radius:26px;background:#fff;box-shadow:0 30px 70px -24px rgba(8,82,41,.35),0 0 0 1px rgba(0,0,0,.05);opacity:0;visibility:hidden;transform:translate(-50%,-8px);transition:opacity .18s,transform .18s,visibility 0s .18s;z-index:5}
+.mn-top.open .mn-panel{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .18s,transform .18s}
+.mn-panel::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.mn-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:6px;align-content:start}
+.mn-items.one{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mn-item{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:16px;text-decoration:none;color:var(--body);transition:background .15s}
+.mn-item:hover{background:var(--card)}
+.mn-ic{width:40px;height:40px;border-radius:12px;background:var(--mint-soft);display:grid;place-items:center;transition:background .15s}
+.mn-item:hover .mn-ic{background:var(--mint)}
+.mn-ic svg.fz-ic{width:18px;height:18px;color:var(--green-d)}
+.mn-item:hover .mn-ic svg.fz-ic{color:var(--forest)}
+.mn-item b{display:flex;align-items:center;gap:7px;font-size:15px;color:var(--ink)}
+.mn-item small{display:block;margin-top:1px;font-size:12.5px;line-height:1.35;color:#5C6A5F}
+.mn-badge{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:99px;font-size:10.5px;font-weight:700;background:#DCFADF;color:#0B7A32}
+.mn-badge.soon{background:#EFEFEF;color:#6A6A6A}
+.mn-feat{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:20px;background:radial-gradient(90% 80% at 100% 0%,rgba(180,249,186,.28),transparent 60%),#0B0F0C;color:#B9C4BB}
+.mn-feat-tag{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+.mn-feat b{font-size:19px;line-height:1.2;letter-spacing:-.02em;color:#fff;font-weight:600}
+.mn-feat b em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--mint)}
+.mn-feat-go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;height:38px;padding:0 16px;border-radius:99px;background:var(--mint);color:#03140A;font-size:14px;font-weight:600;text-decoration:none}
+.mn-feat-go svg.fz-ic{width:15px;height:15px;transition:transform .2s}
+.mn-feat-go:hover svg.fz-ic{transform:translateX(3px)}
+.mn-fa{margin:2px 0 0}
+.mn-fa-road{display:flex;align-items:center;gap:6px}
+.mn-fa-road i{flex:1;height:6px;border-radius:99px;background:#1E2620}
+.mn-fa-road i:nth-child(-n+2){background:#2FB344}
+.mn-fa-road i.on{background:linear-gradient(90deg,#6EDC78,#B4F9BA);box-shadow:0 0 12px #6EDC78}
+.mn-fa-code{padding:10px 12px;border-radius:12px;background:#060B08;border:1px solid #1E2620;font:500 12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#CFE3D3;white-space:pre}
+.mn-fa-code .k{color:#8EC5FF}.mn-fa-code .n{color:#F2C06A}.mn-fa-code .s{color:#B4F9BA}
+.mn-fa-apps{display:flex;align-items:center;gap:10px}
+.mn-fa-apps .c{display:grid;place-items:end start;width:84px;height:52px;padding:6px 8px;border-radius:8px;background:linear-gradient(135deg,#21452D,#0E2116);border:1px solid rgba(180,249,186,.3);transform:rotate(-6deg)}
+.mn-fa-apps .c b{font-size:11px;color:#fff}
+.mn-fa-apps .v{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.07)}
+.mn-fa-apps .v i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;background:#2775CA;color:#fff}
+.mn-fa-apps .v i.f{background:var(--mint)}
+.mn-fa-apps .v i.f svg{width:8px;height:10px;color:var(--forest)}
+.mn-fa-apps .v svg.fz-ic{width:13px;height:13px;color:var(--mint)}
+
+/* phone sheet */
+.mn-scrim{position:fixed;inset:0;z-index:70;background:rgba(5,10,7,.45);opacity:0;transition:opacity .25s}
+.mn-scrim.show{opacity:1}
+.mn-sheet{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(420px,100%);display:flex;flex-direction:column;background:#fff;box-shadow:-30px 0 60px -30px rgba(0,0,0,.4);transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.7,.2,1);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) 0}
+.mn-sheet.show{transform:none}
+.mn-sheet-top{display:flex;justify-content:space-between;align-items:center;height:72px;padding:0 20px;border-bottom:1px solid var(--line)}
+.mn-close{position:relative;width:42px;height:42px;border:0;border-radius:50%;background:var(--card);display:grid;place-items:center;cursor:pointer}
+.mn-close span{transform:rotate(45deg)}
+.mn-close span::after{content:"";position:absolute;inset:0;border-radius:2px;background:var(--ink);transform:rotate(90deg)}
+.mn-sheet-body{flex:1;overflow-y:auto;padding:8px 12px}
+.mn-sheet-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.mn-sheet-foot .fz-btn{justify-content:center}
+.mn-acc{border-bottom:1px solid var(--line)}
+.mn-acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 8px;font-size:18px;font-weight:600;color:var(--ink)}
+.mn-acc summary::-webkit-details-marker{display:none}
+.mn-acc summary .mn-chev{width:14px;height:14px}
+.mn-acc[open] summary .mn-chev{transform:rotate(180deg)}
+.mn-acc>div{display:grid;gap:2px;padding:0 0 12px}
+.mn-acc-link{display:block;padding:16px 8px;font-size:18px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+
+
+/* shared-menu additions */
+.mn-link.on{background:var(--mint)}
+.mn-bar.mn-dark .mn-logo{color:#fff}
+.mn-bar.mn-dark .mn-tops{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.mn-bar.mn-dark .mn-trigger,.mn-bar.mn-dark .mn-link{color:#DDE8DF}
+.mn-bar.mn-dark .mn-trigger:hover,.mn-bar.mn-dark .mn-link:hover,.mn-bar.mn-dark .mn-top.open .mn-trigger,.mn-bar.mn-dark .mn-top.on .mn-trigger,.mn-bar.mn-dark .mn-link.on{background:rgba(180,249,186,.14);color:#fff}
+.mn-bar.mn-dark .mn-docs{color:#DDE8DF}
+.mn-bar.mn-dark .mn-console{background:#B4F9BA;color:#03140A}
+.mn-bar.mn-dark .mn-console:hover{background:#D6FDD9;color:#03140A}
+.mn-bar.mn-dark.scrolled{background:rgba(4,7,5,.72);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.mn-bar.mn-dark .mn-burger{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.mn-bar.mn-dark .mn-burger span{background:#fff;box-shadow:0 -5px 0 #fff,0 5px 0 #fff}
+@media (prefers-reduced-motion:reduce){.mn-panel,.mn-sheet,.mn-scrim,.mn-chev{transition:none}}
+@media(max-width:960px){
+  .mn-bar .mn-tops{display:none}
+  .mn-burger{display:inline-flex}
+  .mn-panel{grid-template-columns:minmax(0,1fr)}
+  .mn-items,.mn-items.one{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+  .mn-docs{display:none}
+  .mn-right .mn-console{display:none}
+}
+
+.nx-foot{background:#0B0F0C;color:#9AA69C;padding-block:56px 28px;font-size:14px}
+.nx-foot-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:40px}
+.nx-foot .fz-logo{color:#fff}
+.nx-foot-brand p{margin:16px 0 18px;max-width:300px;color:#B9C4BB;font-size:15px}
+.nx-soc{display:flex;flex-wrap:wrap;gap:8px}
+.nx-soc a{font-size:13px;color:#fff;text-decoration:none;border:1px solid #243028;border-radius:99px;padding:6px 12px}
+.nx-soc a:hover{border-color:var(--mint);color:var(--mint)}
+.nx-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.nx-cols h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.09em;margin-bottom:14px}
+.nx-cols a{display:block;color:#B9C4BB;text-decoration:none;padding:4px 0}
+.nx-cols a:hover{color:var(--mint)}
+.nx-foot-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:44px;padding-top:20px;border-top:1px solid #243028;font-size:13px}
+.nx-foot-bot b{color:var(--mint);font-weight:500}
+@media(max-width:900px){.nx-foot-top{grid-template-columns:minmax(0,1fr)}.nx-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* one typeface: Mona Sans everywhere; accents use its wide cut */
+.fz-ph-date,.fz-serif,.mn-feat b em{font-family:"Mona Sans",ui-sans-serif,system-ui,sans-serif!important;font-style:normal!important;font-stretch:125%;letter-spacing:-.035em}
+.fz-memo,.mn-fa-code{font-family:"Mona Sans",ui-sans-serif,system-ui,sans-serif!important}
+[data-wide],[data-wide] text,[data-wide] tspan{font-style:normal!important;font-stretch:125%}
+.fz-root em{font-style:normal}
+/* comment fixes: intro text below titles, equal boxes */
+.fz-xp-head{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;align-items:start}
+.fz-xp-head .fz-lede{max-width:680px}
+.fz-outcome{grid-auto-rows:1fr;align-items:stretch}
+
+/* live-style menu (same as Get FUSE) */
+/* menu links match fuse.io */
+.mn-trigger,.mn-link{font-size:16px!important;font-weight:600!important}
+/* menu: new design, live-site tabs and links */
+.mn-old .mn-feat .mn-fl{display:grid;gap:4px;margin:14px 0 4px}
+.mn-old .mn-fl a{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none;transition:background .2s}
+.mn-old .mn-fl a:hover{background:rgba(180,249,186,.14)}
+.mn-old .mn-fl b{font-size:14px;font-weight:600}
+.mn-old .mn-fl small{grid-column:1;font-size:12px;color:#A9B8AC}
+.mn-old .mn-fl .fz-ic{grid-row:1/3;grid-column:2;width:14px;height:14px;color:#B4F9BA}
+.mn-old .mn-fc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}
+.mn-old .mn-fc a{padding:6px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.16);color:#E7F2E9;font-size:12.5px;font-weight:500;text-decoration:none;transition:border-color .2s,color .2s}
+.mn-old .mn-fc a:hover{border-color:#B4F9BA;color:#B4F9BA}
+.mn-acc-sub{display:flex;flex-wrap:wrap;gap:6px;padding:6px 4px 12px}
+.mn-acc-sub span{flex-basis:100%;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 2px}
+.mn-acc-sub a{padding:6px 11px;border-radius:99px;border:1px solid var(--line);font-size:13px;color:var(--ink);text-decoration:none}
+.mn-old .mn-feat b em{font-family:inherit!important;font-stretch:100%!important;letter-spacing:inherit!important;font-weight:inherit!important;font-style:normal!important}
+/* menu blended with the live fuse.io navbar: white bar, grey panels, line icons, no dark cards */
+.mn-old.mn-bar{background:#fff}
+.mn-old.mn-bar.scrolled{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 0 #EDEDED}
+.mn-old .mn-tops{gap:4px;padding:0;background:none;box-shadow:none}
+.mn-old .mn-trigger{height:40px;padding:0 18px;color:#1A1A1A}
+.mn-old .mn-trigger:hover,.mn-old .mn-top.open .mn-trigger,.mn-old .mn-top.on .mn-trigger{background:#F2F2F2}
+.mn-old .mn-chev{opacity:.45}
+.mn-old .mn-docs{font-size:16px;font-weight:500;color:#1A1A1A}
+.mn-old .mn-console{background:#1A1A1A;color:#fff}
+.mn-old .mn-panel{top:calc(100% + 10px);padding:12px;gap:12px;border-radius:20px;background:#F2F2F2;box-shadow:0 18px 40px -24px rgba(0,0,0,.18)}
+.mn-old .mn-items{gap:4px;padding:4px}
+.mn-old .mn-item{grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:start;padding:14px 16px;border-radius:14px;color:#666}
+.mn-old .mn-item:hover{background:#fff}
+.mn-old .mn-ic,.mn-old .mn-item:hover .mn-ic{width:28px;height:28px;border-radius:0;background:none}
+.mn-old .mn-ic svg.fz-ic,.mn-old .mn-item:hover .mn-ic svg.fz-ic{width:24px;height:24px;color:#1A1A1A}
+.mn-old .mn-item b{font-size:16px;font-weight:600;color:#1A1A1A}
+.mn-old .mn-item small{margin-top:3px;font-size:14px;line-height:1.45;color:#666}
+.mn-old .mn-badge.soon{background:#E4E4E4;color:#555}
+.mn-old .mn-feat{gap:10px;padding:20px;border-radius:16px;background:#fff;color:#666;box-shadow:none}
+.mn-old .mn-feat-tag{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:#666}
+.mn-old .mn-feat b{font-size:20px;line-height:1.25;letter-spacing:-.02em;color:#1A1A1A;font-weight:600}
+.mn-old .mn-feat b em{color:#1E9E3A!important}
+.mn-old .mn-feat-go{background:#B4F9BA;color:#1A1A1A}
+.mn-old .mn-feat-go:hover{background:#9FF2A6}
+.mn-old .mn-fl a{background:#F2F2F2;color:#1A1A1A}
+.mn-old .mn-fl a:hover{background:#E9F9EA}
+.mn-old .mn-fl small{color:#666}
+.mn-old .mn-fl .fz-ic{color:#1A1A1A}
+.mn-old .mn-fc a{border-color:#E2E2E2;color:#1A1A1A;background:#fff}
+.mn-old .mn-fc a:hover{border-color:#1A1A1A;color:#1A1A1A}
+/* phone menu to match */
+.mn-sheet .mn-ic{width:28px;height:28px;border-radius:0;background:none}
+.mn-sheet .mn-ic svg.fz-ic{width:22px;height:22px;color:#1A1A1A}
+.mn-sheet .mn-item b{color:#1A1A1A}
+.mn-sheet .mn-item:hover{background:#F2F2F2}
+.mn-old .mn-feat .mn-fl b{font-size:14px;line-height:1.3;letter-spacing:0;font-weight:600}
+/* titles: one style, matching fuse.io */
+.fz-root h1,.fz-root h2{font-weight:500;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.fz-root .fz-hero h1{font-size:clamp(46px,5.6vw,80px);line-height:1;letter-spacing:-.03em}
+.fz-root h2{font-size:clamp(34px,4vw,56px);line-height:1.04;letter-spacing:-.045em}
+.fz-root h1 .fz-serif,.fz-root h2 .fz-serif{font:inherit!important;font-stretch:100%!important;letter-spacing:inherit!important;color:inherit!important}
+
+/* header and footer exactly like the live fuse.io site */
+.fz-root{--nav-h:0px!important}
+.mn-old.mn-bar,.mn-old.mn-bar.scrolled{position:absolute;top:0;left:0;right:0;height:178px;padding-top:72px;align-items:flex-start;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.mn-old .mn-row{max-width:1276px;width:calc(100% - 64px);height:64px;align-items:center}
+.mn-old .mn-logo svg{width:107px;height:31px}
+.mn-old .mn-tops{gap:0;padding:10px;border-radius:100px;background:#fff!important;box-shadow:none!important}
+.mn-old .mn-trigger{height:44px;padding:10px 20px;border-radius:160px;font-size:16px!important;font-weight:600!important;color:#1A1A1A}
+.mn-old .mn-trigger:hover,.mn-old .mn-top.open .mn-trigger,.mn-old .mn-top.on .mn-trigger{background:#F2F2F2}
+.mn-old .mn-chev{display:none}
+.mn-old .mn-docs{font-size:16px;font-weight:400;color:#000}
+.mn-old .mn-right{gap:48px}
+.mn-old .mn-console{height:35px;padding:1px 22px 0;border-radius:1600px;background:#1A1A1A;color:#fff;font-size:14px;font-weight:600}
+.mn-old .mn-panel{top:calc(100% + 12px)}
+@media(max-width:960px){.mn-old.mn-bar,.mn-old.mn-bar.scrolled{height:96px;padding-top:16px}.mn-old .mn-row{width:calc(100% - 32px)}}
+.ft-old{background:#fff;padding:64px 0;font-family:"Mona Sans",ui-sans-serif,system-ui,sans-serif}
+.ft-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.ft-cols{display:grid;grid-template-columns:repeat(3,minmax(0,200px)) 1fr;gap:30px}
+.ft-col h4,.ft-news h4{margin:0 0 19px;font-size:16px;font-weight:700;letter-spacing:0;color:#1A1A1A}
+.ft-col a{display:block;margin-bottom:16px;font-size:16px;line-height:24px;color:#666;text-decoration:none}
+.ft-col a:hover{color:#1A1A1A}
+.ft-news{justify-self:end;width:min(272px,100%)}
+.ft-form{display:flex;height:40px;border:1px solid #E2E2E2;border-radius:6px;overflow:hidden;background:#fff}
+.ft-form input[type=email]{flex:1;min-width:0;border:0;padding:0 12px;font:400 14px "Mona Sans",sans-serif;color:#1A1A1A;outline:none;background:transparent}
+.ft-form input::placeholder{color:#999}
+.ft-form button{width:44px;border:0;background:#000;display:grid;place-items:center;cursor:pointer}
+.ft-form svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ft-bot{margin-top:56px;font-size:16px;color:#666}
+@media(max-width:900px){.ft-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-news{grid-column:1/-1;justify-self:start}}
+.fz-root .fz-hero{padding-top:228px!important}
+@media(max-width:960px){.fz-root .fz-hero{padding-top:132px!important}}
+.mn-old .mn-top.on:not(.open) .mn-trigger:not(:hover){background:transparent}
+
+/* Eli, round 2 */
+/* 2026–2027 badge: light green */
+.fz-hero-tag b{background:#D7FBDA!important;color:#085229!important}
+/* section titles centred, with 20px more room above */
+.fz-xp-head{justify-items:center;text-align:center;padding-top:20px}
+.fz-xp-head .fz-lede{margin-left:auto!important;margin-right:auto!important}
+/* more space around the three cards; bill card: more padding, no shadow */
+.fz-xp-head{margin-bottom:40px!important}
+.fz-leak{padding:44px 48px!important;box-shadow:none!important;margin-bottom:28px!important}
+.fz-outcome{gap:28px!important}
+@media(max-width:760px){.fz-leak{padding:26px 22px!important}.fz-outcome{gap:18px!important}}
+/* bottom cards: icon only, no black box */
+.fz-jc .fz-bi{width:auto!important;height:auto!important;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+.fz-jc .fz-bi svg{width:28px!important;height:28px!important;color:var(--ink)!important}
+.fz-jc .fz-bi{display:inline-flex!important;justify-content:flex-start!important;width:fit-content!important;justify-self:start!important;align-self:flex-start!important;margin:0 0 4px!important}
+
+/* FUSE coin v2: glossy green, white rim, green glow */
+.gf-coin-img{filter:drop-shadow(0 0 26px rgba(70,225,105,.45)) drop-shadow(0 26px 26px rgba(8,82,41,.18))!important}
+.fz-coin-bob image{filter:drop-shadow(0 0 8px rgba(70,225,105,.45))}
+
+/* roadmap tab: only the current phase for now; the rest is coming soon */
+#roadmap .fz-rm-phases{grid-template-columns:minmax(0,440px)!important;justify-content:center;gap:0!important}
+#roadmap .fz-phase::before,#roadmap .fz-rail-dot{display:none!important}
+#roadmap .fz-phase{padding-top:0!important}
+.fz-rm-soon{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px 0 0;font-size:15px;color:var(--body)}
+.fz-rm-soon span{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;background:var(--ink);color:#fff;font-size:13px;font-weight:600}
+.fz-rm-soon span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);animation:fz-pulse 2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.fz-rm-soon span::before{animation:none}}
+
+/* roadmap tab: four cards, phases 2-4 blurred behind glass with "Coming soon" */
+#roadmap .fz-rm-phases{grid-template-columns:repeat(4,minmax(0,1fr))!important;justify-content:stretch;gap:0 16px!important}
+#roadmap .fz-phase::before,#roadmap .fz-rail-dot{display:revert!important}
+#roadmap .fz-phase{padding-top:revert!important}
+#roadmap .fz-rm-phases>li{grid-row:1}
+.fz-ph-skel .fz-ph-in{filter:blur(5px);opacity:.9;user-select:none;pointer-events:none}
+.fz-ph-skel .fz-ph-in i{display:block;border-radius:8px;background:#E3E8E4}
+.sk-top{display:flex;justify-content:space-between;align-items:center}
+.sk-top i{height:12px}.sk-top .sk-pill{width:64px;height:20px;border-radius:99px;background:#EEF2EF}
+.fz-ph-skel .sk-date{width:62%;height:40px;margin:14px 0 12px;background:#D6DDD8}
+.fz-ph-skel .sk-title{width:78%;height:16px;margin-bottom:22px}
+.sk-meter{display:flex;gap:4px;margin-bottom:10px}.sk-meter i{flex:1;height:6px;border-radius:3px!important;background:#C9EFCD!important}
+.fz-ph-skel .sk-note{width:60%;height:10px;margin-bottom:18px}
+.sk-items{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.sk-items li{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;background:#F4F6F4}
+.sk-items .sk-ic{width:26px;height:26px;flex:none;border-radius:8px!important;background:#DDF6E0!important}.sk-items .sk-tx{height:12px}
+.fz-soon-glass{grid-column:2/5;z-index:3;display:flex;align-items:center;justify-content:center;margin-top:30px;border-radius:var(--r-lg);
+  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(240,252,241,.55));-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
+  border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 20px 50px -30px rgba(8,82,41,.35)}
+.fz-soon-in{max-width:360px;text-align:center;padding:24px}
+.fz-soon-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:var(--ink);color:#fff;font-size:14px;font-weight:600}
+.fz-soon-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);animation:fz-pulse 2s ease-in-out infinite}
+.fz-soon-h{margin:16px 0 6px;font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.fz-soon-p{margin:0;font-size:15px;line-height:1.5;color:var(--body)}
+@media (prefers-reduced-motion:reduce){.fz-soon-pill::before{animation:none}}
+@media(max-width:900px){
+  #roadmap .fz-rm-phases{grid-template-columns:1fr!important;gap:16px!important}
+  #roadmap .fz-rm-phases>li{grid-row:auto}
+  #roadmap .fz-ph-skel{grid-column:1}
+  .fz-soon-glass{grid-column:1;grid-row:2/5!important;margin-top:0}
+  #roadmap .fz-ph-skel:nth-of-type(2){grid-row:2}#roadmap .fz-ph-skel:nth-of-type(3){grid-row:3}#roadmap .fz-ph-skel:nth-of-type(4){grid-row:4}
+}
+
+#roadmap .fz-rm-phases>li:nth-child(1){grid-column:1}
+#roadmap .fz-rm-phases>li:nth-child(2){grid-column:2}
+#roadmap .fz-rm-phases>li:nth-child(3){grid-column:3}
+#roadmap .fz-rm-phases>li:nth-child(4){grid-column:4}
+#roadmap .fz-rm-phases>li.fz-soon-glass{grid-column:2/5;grid-row:1}
+@media(max-width:900px){
+  #roadmap .fz-rm-phases>li:nth-child(n){grid-column:1}
+  #roadmap .fz-rm-phases>li:nth-child(1){grid-row:1}#roadmap .fz-rm-phases>li:nth-child(2){grid-row:2}
+  #roadmap .fz-rm-phases>li:nth-child(3){grid-row:3}#roadmap .fz-rm-phases>li:nth-child(4){grid-row:4}
+  #roadmap .fz-rm-phases>li.fz-soon-glass{grid-column:1;grid-row:2/5}
+}
+
+.fz-soon-glass{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(240,252,241,.30))!important;-webkit-backdrop-filter:blur(3px) saturate(1.15)!important;backdrop-filter:blur(3px) saturate(1.15)!important}
+.fz-ph-skel .fz-ph-in{filter:blur(3.5px);opacity:1}
+.fz-ph-skel .fz-ph-in i{background:#D9E0DB}
+.fz-ph-skel .sk-date{background:#C9D2CC}
+.fz-soon-in{padding:26px 30px;border-radius:22px;background:rgba(255,255,255,.82);box-shadow:0 12px 34px -16px rgba(8,82,41,.3)}
+
+/* roadmap tab: one blurred card with "Coming soon" */
+.fz-soon-card{position:relative;overflow:hidden;border-radius:var(--r-lg);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);min-height:520px}
+.fz-soon-blur{padding:28px 28px 30px;filter:blur(5px);user-select:none;pointer-events:none}
+.sk-rail{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 22px;height:16px}
+.sk-rail::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:linear-gradient(90deg,var(--green-d) 25%,#D3DAD5 25%)}
+.sk-rail span{position:relative;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #C3CBC5}
+.sk-rail span:first-child{border-color:var(--green-d);background:var(--green-d)}
+.sk-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.sk-col{padding:20px 16px;border-radius:18px;background:#F6F8F6}
+.sk-col:first-child{background:#1F2420}
+.sk-col i{display:block;border-radius:8px;background:#DCE2DD}
+.sk-col:first-child i{background:#3A433C}
+.sk-col .sk-date{width:64%;height:38px;margin:14px 0 12px;background:#CBD3CD}
+.sk-col:first-child .sk-date{background:#7FD98A}
+.sk-col .sk-title{width:80%;height:14px;margin-bottom:20px}
+.sk-col .sk-meter{display:flex;gap:4px;margin-bottom:18px}.sk-col .sk-meter i{flex:1;height:6px;border-radius:3px;background:#C9EFCD}
+.sk-col .sk-items{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid #E3E8E4;display:grid;gap:8px}
+.sk-col .sk-items li{display:flex;align-items:center;gap:10px;padding:9px;border-radius:11px;background:#fff}
+.sk-col:first-child .sk-items li{background:#2A302B}
+.sk-col .sk-ic{width:24px;height:24px;flex:none;background:#DDF6E0!important}.sk-col .sk-tx{height:11px}
+.sk-top{display:flex;justify-content:space-between;align-items:center}.sk-top i{height:11px}.sk-top .sk-pill{width:62px;height:20px;border-radius:99px}
+.fz-soon-over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(240,252,241,.42));-webkit-backdrop-filter:blur(2px) saturate(1.1);backdrop-filter:blur(2px) saturate(1.1)}
+.fz-soon-in{max-width:400px;text-align:center;padding:28px 34px;border-radius:22px;background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.9);box-shadow:0 16px 40px -18px rgba(8,82,41,.35)}
+.fz-soon-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:var(--ink);color:#fff;font-size:14px;font-weight:600}
+.fz-soon-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);animation:fz-pulse 2s ease-in-out infinite}
+.fz-soon-h{margin:16px 0 6px;font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.fz-soon-p{margin:0;font-size:15px;line-height:1.5;color:var(--body)}
+@media (prefers-reduced-motion:reduce){.fz-soon-pill::before{animation:none}}
+@media(max-width:900px){.sk-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.fz-soon-card{min-height:460px}}
+@media(max-width:560px){.sk-cols{grid-template-columns:1fr}.sk-col:nth-child(n+3){display:none}.fz-soon-blur{padding:20px}}
+</style>
+
+
+</div>
+<div class="fz-root">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="fuse-mark" viewBox="0 0 21 24.2"><g fill="currentColor"><path d="M6.48848 2.35326L10.3234 0.138624C10.4326 0.0756183 10.5681 0.0756183 10.6773 0.138624L20.7844 5.97397C20.8936 6.03697 20.9608 6.15353 20.9619 6.27954L20.9755 10.293C20.9755 10.42 20.9083 10.5377 20.798 10.6007L16.9684 12.8121C16.7331 12.9487 16.4381 12.7785 16.437 12.5066L16.4244 8.90477C16.4244 8.77876 16.3562 8.6622 16.247 8.59919L6.48848 2.96651C6.25221 2.83 6.25221 2.48977 6.48848 2.35326Z"/><path d="M4.01134 20.5324L0.177465 18.3188C0.0672057 18.2558 0 18.1392 0 18.0121V6.34146C0 6.21545 0.0672057 6.09889 0.176415 6.03483L3.64591 4.01551C3.75617 3.95145 3.89163 3.95145 4.00084 4.01551L7.83051 6.227C8.06573 6.36351 8.06678 6.70269 7.83156 6.84025L4.7191 8.65165C4.60989 8.71466 4.54269 8.83122 4.54269 8.95828V20.2268C4.54269 20.4998 4.24761 20.6699 4.01134 20.5334V20.5324Z"/><path d="M20.9756 13.5839V18.0111C20.9756 18.1382 20.9084 18.2547 20.7981 18.3177L10.691 24.1531C10.5818 24.2161 10.4474 24.2161 10.3382 24.1531L6.85503 22.1579C6.74477 22.0949 6.67651 21.9773 6.67651 21.8502V17.4283C6.67651 17.1564 6.97054 16.9862 7.20681 17.1206L10.3319 18.911C10.4411 18.9741 10.5755 18.973 10.6847 18.911L20.4432 13.2763C20.6794 13.1398 20.9745 13.3099 20.9745 13.5829L20.9756 13.5839Z"/></g></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></symbol>
+<symbol id="i-earn" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></symbol>
+<symbol id="i-invest" viewBox="0 0 24 24"><path d="M3 20h18M6.5 16v-4M11 16V7M15.5 16v-6M20 16V4"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+<symbol id="i-borrow" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 15l6-6"/><circle cx="9.3" cy="9.3" r=".9"/><circle cx="14.7" cy="14.7" r=".9"/></symbol>
+<symbol id="i-business" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19.5c1-3 3.5-4.5 6.5-4.5s5.5 1.5 6.5 4.5"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M17.5 15.3c2 .6 3.4 2 4 4.2"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.5c.8 3.6 5.5 5.7 5.5 10.8a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4.2 2.7-5.3.3 1.8 1.1 2.8 2.2 2.9-.2-3.1.1-5.8.6-8.4z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3 3.6M6.6 7.6C4 9.3 2.5 12 2.5 12s3.5 6 9.5 6a9.6 9.6 0 0 0 4.4-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-bridge" viewBox="0 0 24 24"><path d="M2 17h20M5 17v-6M19 17v-6M3 11c3.5-4.5 14.5-4.5 18 0M9.5 17v-6.5M14.5 17v-6.5"/></symbol>
+<symbol id="i-gas" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 8h4"/><path d="M14 10h2a2 2 0 0 1 2 2v4.5a1.5 1.5 0 0 0 3 0V8.5l-3-3"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+<symbol id="i-stake" viewBox="0 0 24 24"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM9.5 20v-5.5h5V20"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.5h11.2L21 7H6"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3.5"/><path d="M12 4.5V8M9 13.5v1M15 13.5v1"/><circle cx="12" cy="3.5" r="1"/></symbol>
+<symbol id="i-split" viewBox="0 0 24 24"><path d="M12 3v6.5M12 9.5 5 16.5V21M12 9.5V21M12 9.5l7 7V21"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4.5h-4.5"/></symbol>
+<symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 15l3-3 3 2 4-5"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V5H5a2 2 0 0 0 0 4h15v11H5a2 2 0 0 1-2-2V7"/><path d="M16.5 14.5h.01"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="1.8"/><rect x="4" y="13" width="16" height="7" rx="1.8"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 2.6V9h6.4A9 9 0 0 0 15 2.6z"/></symbol>
+<symbol id="i-handshake" viewBox="0 0 24 24"><path d="M2 12l4-4 4 2 3-2 4 1 5 4M6 8v6l5 4.5a1.4 1.4 0 0 0 2-2M13 16l2 1.5a1.4 1.4 0 0 0 2-2l-3-2.5M17 15.5a1.4 1.4 0 0 0 2-2l-2-2"/></symbol>
+<symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></symbol>
+<pattern id="fz-guil" width="28" height="14" patternUnits="userSpaceOnUse"><path d="M0 7q7-7 14 0t14 0" fill="none" stroke="#2FB344" stroke-opacity=".3"/></pattern>
+<symbol id="fz-bill" viewBox="0 0 600 256">
+<rect x="1" y="1" width="598" height="254" rx="12" fill="#DDF8E0" stroke="#8EE897" stroke-width="2"/>
+<rect x="12" y="12" width="576" height="232" rx="8" fill="url(#fz-guil)"/>
+<rect x="16" y="16" width="568" height="224" rx="6" fill="none" stroke="#085229" stroke-opacity=".5" stroke-width="2"/>
+<rect x="24" y="24" width="552" height="208" rx="4" fill="none" stroke="#085229" stroke-opacity=".35" stroke-dasharray="1 3"/>
+<ellipse cx="300" cy="128" rx="64" ry="72" fill="#F3FDF4" stroke="#085229" stroke-opacity=".55" stroke-width="2"/>
+<ellipse cx="300" cy="128" rx="54" ry="62" fill="none" stroke="#2FB344" stroke-opacity=".55" stroke-dasharray="2 3"/>
+<use href="#fuse-mark" x="276" y="101" width="48" height="55" style="color:#085229"/>
+<g fill="#F3FDF4" stroke="#085229" stroke-opacity=".5"><circle cx="150" cy="128" r="27"/><circle cx="450" cy="128" r="27"/></g>
+<g fill="none" stroke="#2FB344" stroke-opacity=".6" stroke-width="7" stroke-dasharray="2 2.6"><circle cx="150" cy="128" r="37"/><circle cx="450" cy="128" r="37"/></g>
+<g font-family="Mona Sans, sans-serif" font-weight="700" fill="#085229" text-anchor="middle"><text x="150" y="138" font-size="28">$</text><text x="450" y="133" font-size="13" letter-spacing="1">FEE</text><text x="300" y="46" font-size="11" letter-spacing="3.5">ONE DOLLAR OF FEES</text></g>
+<g font-family="Mona Sans, sans-serif" font-stretch="125%" data-wide="" font-style="italic" fill="#085229"><text x="300" y="226" font-size="20" letter-spacing="5" text-anchor="middle">One Dollar</text><g font-size="46"><text x="40" y="70">1</text><text x="560" y="70" text-anchor="end">1</text><text x="40" y="222">1</text><text x="560" y="222" text-anchor="end">1</text></g></g>
+</symbol>
+</defs>
+</svg>
+<header class="fz-hero" id="top">
+<div class="rm-grid-bg" aria-hidden="true"></div>
+
+<div class="fz-wrap fz-hero-grid">
+<div class="fz-hero-copy">
+<div class="fz-hero-tag"><b>2026–2027</b> Roadmap coming soon</div>
+<h1>Where consumers and businesses meet onchain</h1>
+<p class="fz-lede">An EVM-compatible Layer 1 for real-world payments since 2019. Our own chain, contracts and apps, with 0% inflation and revenue buybacks.</p>
+<div class="fz-cta-row">
+<a class="fz-btn fz-btn-dark" href="https://docs.fuse.io/">Start building <svg class="fz-ic"><use href="#i-arrow"/></svg></a>
+<label class="fz-btn fz-btn-line" for="fz-t-roadmap">See the roadmap</label>
+</div>
+</div>
+
+<div class="fz-hero-art">
+<svg viewBox="0 10 580 450" role="img" aria-label="The Fuse stack: the chain at the base, contracts with liquidity above it, consumer and business apps on top, and the FUSE token capturing fees">
+<defs>
+<radialGradient id="coinG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E4FFE7"/><stop offset=".55" stop-color="#9DF1A6"/><stop offset="1" stop-color="#4CC85B"/></radialGradient>
+<path id="feePath" d="M48 392 C 0 300, 0 150, 168 66"/>
+</defs>
+<use href="#feePath" fill="none" stroke="#2FB344" stroke-width="2" stroke-dasharray="3 7" opacity=".55"/>
+<g fill="#2FB344">
+<circle r="5"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#feePath"/></animateMotion></circle>
+<circle r="5"><animateMotion dur="3.2s" begin="-1.07s" repeatCount="indefinite"><mpath href="#feePath"/></animateMotion></circle>
+<circle r="5"><animateMotion dur="3.2s" begin="-2.13s" repeatCount="indefinite"><mpath href="#feePath"/></animateMotion></circle>
+</g>
+<text x="8" y="246" class="fz-lbl-s" style="font-size:13px;font-weight:600;fill:#0B7A32" transform="rotate(-78 8 246)">fees</text>
+<g>
+<path d="M210 265 L360 340 L210 415 L60 340 Z" fill="#141414"/>
+<path d="M60 340 L210 415 L210 443 L60 368 Z" fill="#000"/>
+<path d="M210 415 L360 340 L360 368 L210 443 Z" fill="#232323"/>
+<g transform="matrix(1 0.5 -1 0.5 210 340)">
+<g stroke="#6EDC78" stroke-opacity=".28" stroke-width="1.2"><path d="M-50 -75V75M-25 -75V75M0 -75V75M25 -75V75M50 -75V75M-75 -50H75M-75 -25H75M-75 0H75M-75 25H75M-75 50H75"/></g>
+<rect x="-79" y="46" width="8" height="8" rx="1.5" fill="#6EDC78"><animate attributeName="x" from="-79" to="71" dur="3s" repeatCount="indefinite"/></rect>
+<rect x="46" y="-79" width="8" height="8" rx="1.5" fill="#6EDC78"><animate attributeName="y" from="-79" to="71" dur="3.6s" begin="-1s" repeatCount="indefinite"/></rect>
+<rect x="-79" y="21" width="8" height="8" rx="1.5" fill="#B4F9BA"><animate attributeName="x" from="-79" to="71" dur="4.2s" begin="-2s" repeatCount="indefinite"/></rect>
+<text x="38" y="40" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="14" font-weight="700" fill="#6EDC78" letter-spacing="1.5">FUSE L1</text>
+</g>
+</g>
+<g>
+<path d="M210 170 L360 245 L210 320 L60 245 Z" fill="#B4F9BA"/>
+<path d="M60 245 L210 320 L210 348 L60 273 Z" fill="#8FEA99"/>
+<path d="M210 320 L360 245 L360 273 L210 348 Z" fill="#6EDC78"/>
+<g transform="matrix(1 0.5 -1 0.5 210 245)">
+<circle cx="56" cy="6" r="11" fill="none" stroke="#085229" stroke-opacity=".35" stroke-width="2"/>
+<circle cx="20" cy="12" r="11" fill="none" stroke="#085229" stroke-opacity=".35" stroke-width="2"/>
+<text x="12" y="44" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="13" font-weight="700" fill="#085229" letter-spacing="1.5">CONTRACTS</text>
+</g>
+</g>
+<g>
+<path d="M210 75 L360 150 L210 225 L60 150 Z" fill="#fff" stroke="rgba(0,0,0,.06)"/>
+<path d="M60 150 L210 225 L210 253 L60 178 Z" fill="#E9ECE9"/>
+<path d="M210 225 L360 150 L360 178 L210 253 Z" fill="#D6DBD6"/>
+<g transform="matrix(1 0.5 -1 0.5 210 150)">
+<rect x="-48" y="-30" width="96" height="62" rx="9" fill="#111"/>
+<rect x="-36" y="-16" width="16" height="12" rx="3" fill="#B4F9BA"/>
+<text x="-36" y="22" font-family="Mona Sans, sans-serif" font-size="12" font-weight="700" fill="#fff" letter-spacing="1.5">APPS</text>
+</g>
+<ellipse cx="214" cy="152" rx="34" ry="11" fill="#000" opacity=".14"/>
+</g>
+<g class="fz-coin-bob"><ellipse cx="212" cy="112" rx="26" ry="5" fill="#000" opacity=".16"/><image href="/wf/63a6d0820bd1f472b4150067/6ae37edc4616fa9f6660c38f_fuse-coin-v4-sm.webp" x="170" y="20" width="84" height="94" preserveAspectRatio="xMidYMid meet"/></g>
+<g stroke="#1A1A1A" stroke-opacity=".35" stroke-width="1.2" fill="none"><path d="M250 70H392"/><path d="M362 150H392"/><path d="M362 245H392"/><path d="M362 340H392"/></g>
+<g fill="#1A1A1A"><circle cx="392" cy="70" r="3.5"/><circle cx="392" cy="150" r="3.5"/><circle cx="392" cy="245" r="3.5"/><circle cx="392" cy="340" r="3.5"/></g>
+<text x="404" y="66" class="fz-lbl-t">FUSE token</text><text x="404" y="86" class="fz-lbl-s">capped at 400M</text>
+<text x="404" y="146" class="fz-lbl-t">Apps</text><text x="404" y="166" class="fz-lbl-s">consumer and business</text>
+<text x="404" y="241" class="fz-lbl-t">Contracts</text><text x="404" y="261" class="fz-lbl-s">non-custodial, with liquidity</text>
+<text x="404" y="336" class="fz-lbl-t">Chain</text><text x="404" y="356" class="fz-lbl-s">our own Layer 1</text>
+</svg>
+</div>
+</div>
+
+<div class="fz-wrap fz-stats">
+<div class="fz-stat fz-reveal"><b><span data-count="200">200</span>M<em>+</em></b><span>Transactions processed</span></div>
+<div class="fz-stat fz-reveal fz-d1"><b><span data-count="8">8</span>M<em>+</em></b><span>Addresses on Fuse</span></div>
+<div class="fz-stat fz-reveal fz-d2"><b><span data-count="7">7</span> yrs</b><span>Mainnet uptime, since 2019</span></div>
+<div class="fz-stat fz-reveal fz-d3"><b>~$0.0001</b><span>Cost of a transaction</span></div>
+</div>
+</header>
+</div>
+<div class="fz-root">
+<section class="fz-xp" id="explore" aria-label="Explore Fuse">
+<input class="fz-vh-radio" type="radio" name="fz-xp" id="fz-t-why" checked><input class="fz-vh-radio" type="radio" name="fz-xp" id="fz-t-stack"><input class="fz-vh-radio" type="radio" name="fz-xp" id="fz-t-flywheel"><input class="fz-vh-radio" type="radio" name="fz-xp" id="fz-t-payments"><input class="fz-vh-radio" type="radio" name="fz-xp" id="fz-t-chain"><input class="fz-vh-radio" type="radio" name="fz-xp" id="fz-t-roadmap">
+<div class="fz-xp-bar">
+<div class="fz-wrap">
+<div class="fz-xp-tabs" role="group" aria-label="Explore Fuse">
+<label class="fz-xp-tab" for="fz-t-why"><svg class="fz-ic"><use href="#i-pie"/></svg>Why Fuse</label>
+<label class="fz-xp-tab" for="fz-t-stack"><svg class="fz-ic"><use href="#i-stake"/></svg>Banking stack</label>
+<label class="fz-xp-tab" for="fz-t-flywheel"><svg class="fz-ic"><use href="#i-loop"/></svg>Flywheel &amp; FUSE</label>
+<label class="fz-xp-tab" for="fz-t-payments"><svg class="fz-ic"><use href="#i-globe"/></svg>Payments</label>
+<label class="fz-xp-tab" for="fz-t-chain"><svg class="fz-ic"><use href="#i-cube"/></svg>Chain</label>
+<label class="fz-xp-tab" for="fz-t-roadmap"><svg class="fz-ic"><use href="#i-route"/></svg>Roadmap</label>
+</div>
+</div>
+</div>
+
+<div class="fz-wrap">
+
+<!-- ===== WHY ===== -->
+<div class="fz-xp-panel" id="why">
+<div class="fz-xp-head">
+<h2>To onboard millions,<br><span class="fz-serif">own the whole stack.</span></h2>
+<p class="fz-lede">Millions of users need free, seamless transactions. Apps on rented rails earn only at the app layer and can’t afford that. Fuse owns the chain, contracts and apps, so every layer’s revenue pays for free transactions.</p>
+</div>
+<div class="fz-card fz-leak fz-reveal" id="leak">
+<div class="fz-bills">
+<div class="fz-bill-col">
+<div class="fz-leak-label"><b>Typical neobank</b><span>rents every layer</span></div>
+<div class="fz-bill-cut" role="img" aria-label="Illustration: a dollar of fees cut into slices for a sponsor bank, card processor, FX desk, broker and payment rails; the neobank keeps a thin slice">
+<svg class="fz-rent" style="--w:21;--dy:12px;--r:-0.8deg" viewBox="0 0 126 256"><use href="#fz-bill" width="600" height="256"/></svg>
+<svg class="fz-rent" style="--w:21;--dy:18px;--r:0.6deg" viewBox="126 0 126 256"><use href="#fz-bill" width="600" height="256"/></svg>
+<svg class="fz-rent" style="--w:17;--dy:10px;--r:-0.5deg" viewBox="252 0 102 256"><use href="#fz-bill" width="600" height="256"/></svg>
+<svg class="fz-rent" style="--w:16;--dy:16px;--r:0.8deg" viewBox="354 0 96 256"><use href="#fz-bill" width="600" height="256"/></svg>
+<svg class="fz-rent" style="--w:14;--dy:12px;--r:-0.6deg" viewBox="450 0 84 256"><use href="#fz-bill" width="600" height="256"/></svg>
+<svg class="fz-kept" style="--w:11" viewBox="534 0 66 256"><use href="#fz-bill" width="600" height="256"/></svg>
+</div>
+<div class="fz-bill-lbls"><span style="--w:21"><b>Sponsor bank</b><small>settlement</small></span><span style="--w:21"><b>Card processor</b><small>interchange</small></span><span style="--w:17"><b>FX desk</b><small>spread</small></span><span style="--w:16"><b>Broker</b><small>trading fee</small></span><span style="--w:14"><b>Rails</b><small>transfers</small></span><span class="fz-kept" style="--w:11"><b>Kept</b></span></div>
+</div>
+<div class="fz-bill-col">
+<div class="fz-leak-label"><b>Fuse</b><span>owns every layer</span></div>
+<div class="fz-bill-whole" role="img" aria-label="On Fuse the whole dollar of fees stays in the network and runs the business; once it is profitable, a share of profit buys and burns FUSE">
+<svg viewBox="0 0 600 256"><use href="#fz-bill" width="600" height="256"/></svg>
+<span class="fz-bill-burn"><span class="fz-bill-flame"><svg class="fz-ic"><use href="#i-flame"/></svg></span></span>
+</div>
+<div class="fz-bill-lbls fz-two"><span style="--w:78"><b>Stays in the network</b><small>runs the business, funds free transactions</small></span><span class="fz-burn" style="--w:22"><b>Buyback &amp; burn</b><small>from profit</small></span></div>
+</div>
+</div>
+</div>
+<div class="fz-outcome">
+<div class="fz-oc fz-bad">
+<h4>Renting the stack</h4>
+<ul>
+<li><svg class="fz-ic"><use href="#i-x"/></svg>Revenue only at the app layer, so users pay their own gas</li>
+<li><svg class="fz-ic"><use href="#i-x"/></svg>Each partner in the flow adds its own fee, delay or sign-up</li>
+<li><svg class="fz-ic"><use href="#i-x"/></svg>Growth stays siloed: one app’s users never reach the others</li>
+</ul>
+</div>
+<div class="fz-oc fz-good">
+<h4>Owning the stack</h4>
+<ul>
+<li><svg class="fz-ic"><use href="#i-check"/></svg>Revenue from every layer, so users transact for free</li>
+<li><svg class="fz-ic"><use href="#i-check"/></svg>One flow from chain to app, no extra sign-ups</li>
+<li><svg class="fz-ic"><use href="#i-check"/></svg>Growth compounds: a user of one app is already a user of them all</li>
+</ul>
+</div>
+</div>
+<div class="fz-xp-foot"><label class="fz-xp-go fz-next" for="fz-t-stack"><span><small>Next</small>Banking stack</span><svg class="fz-ic"><use href="#i-arrow"/></svg></label></div>
+</div>
+
+<!-- ===== STACK ===== -->
+<div class="fz-xp-panel" id="stack">
+<div class="fz-xp-head">
+<h2>Seven layers. <span class="fz-serif">Each one earns a fee.</span></h2>
+<p class="fz-lede">Every layer settles on Fuse and pays its fee in stablecoins, onchain, the moment it happens. Hover or tap a layer to see what it does.</p>
+</div>
+<div class="fz-stack-grid">
+<input class="fz-vh-radio" type="radio" name="fz-stack" id="fz-s0" checked><input class="fz-vh-radio" type="radio" name="fz-stack" id="fz-s1"><input class="fz-vh-radio" type="radio" name="fz-stack" id="fz-s2"><input class="fz-vh-radio" type="radio" name="fz-stack" id="fz-s3"><input class="fz-vh-radio" type="radio" name="fz-stack" id="fz-s4"><input class="fz-vh-radio" type="radio" name="fz-stack" id="fz-s5"><input class="fz-vh-radio" type="radio" name="fz-stack" id="fz-s6">
+<div class="fz-stack-list" id="stackList"><svg viewBox="0 -10 470 452" aria-hidden="true">
+<g><polygon class="fz-sl" points="14,360 110,408 110,424 14,376" fill="#262626" stroke-linejoin="round"/><polygon class="fz-sr" points="110,408 206,360 206,376 110,424" fill="#0B0B0B" stroke-linejoin="round"/><polygon class="fz-top" points="110,312 206,360 110,408 14,360" fill="#1A1A1A" stroke-linejoin="round"/><g stroke="#2FB344" stroke-opacity=".35" stroke-width="1"><line x1="30" y1="352" x2="126" y2="400"/><line x1="94" y1="320" x2="190" y2="368"/><line x1="46" y1="344" x2="142" y2="392"/><line x1="78" y1="328" x2="174" y2="376"/><line x1="62" y1="336" x2="158" y2="384"/><line x1="62" y1="336" x2="158" y2="384"/><line x1="78" y1="328" x2="174" y2="376"/><line x1="46" y1="344" x2="142" y2="392"/><line x1="94" y1="320" x2="190" y2="368"/><line x1="30" y1="352" x2="126" y2="400"/></g><line class="fz-ld" x1="212" y1="368" x2="236" y2="368" style="stroke:#1A1A1A;stroke-dasharray:none"/><text class="fz-base-t" x="244" y="372" style="fill:#1A1A1A">Every layer settles on Fuse</text></g>
+<g class="fz-layer fz-L0 fz-live"><polygon class="fz-sl" points="14,324 110,372 110,388 14,340" fill="#8EE897" stroke-linejoin="round"/><polygon class="fz-sr" points="110,372 206,324 206,340 110,388" fill="#5FD06C" stroke-linejoin="round"/><polygon class="fz-top" points="110,276 206,324 110,372 14,324" fill="#CFFBD3" stroke-linejoin="round"/><g class="fz-lic" transform="matrix(1,.5,-1,.5,110,324)"><use href="#i-card" x="-12" y="-12" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><line class="fz-ld" x1="212" y1="332" x2="236" y2="332"/><text class="fz-no" x="244" y="337">01</text><text class="fz-nm" x="266" y="338">Spend</text><g transform="translate(324,322)"><rect width="43.6" height="20" rx="10" fill="#DCFADF"/><text class="fz-pt" x="21.8" y="14" text-anchor="middle" fill="#0B7A32">Live</text></g></g>
+<g class="fz-layer fz-L1 fz-live"><polygon class="fz-sl" points="14,294 110,342 110,358 14,310" fill="#8EE897" stroke-linejoin="round"/><polygon class="fz-sr" points="110,342 206,294 206,310 110,358" fill="#5FD06C" stroke-linejoin="round"/><polygon class="fz-top" points="110,246 206,294 110,342 14,294" fill="#CFFBD3" stroke-linejoin="round"/><g class="fz-lic" transform="matrix(1,.5,-1,.5,110,294)"><use href="#i-earn" x="-12" y="-12" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><line class="fz-ld" x1="212" y1="302" x2="236" y2="302"/><text class="fz-no" x="244" y="307">02</text><text class="fz-nm" x="266" y="308">Earn</text><g transform="translate(314.4,292)"><rect width="43.6" height="20" rx="10" fill="#DCFADF"/><text class="fz-pt" x="21.8" y="14" text-anchor="middle" fill="#0B7A32">Live</text></g></g>
+<g class="fz-layer fz-L2 fz-live"><polygon class="fz-sl" points="14,264 110,312 110,328 14,280" fill="#8EE897" stroke-linejoin="round"/><polygon class="fz-sr" points="110,312 206,264 206,280 110,328" fill="#5FD06C" stroke-linejoin="round"/><polygon class="fz-top" points="110,216 206,264 110,312 14,264" fill="#CFFBD3" stroke-linejoin="round"/><g class="fz-lic" transform="matrix(1,.5,-1,.5,110,264)"><use href="#i-move" x="-12" y="-12" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><line class="fz-ld" x1="212" y1="272" x2="236" y2="272"/><text class="fz-no" x="244" y="277">03</text><text class="fz-nm" x="266" y="278">Move</text><g transform="translate(314.4,262)"><rect width="43.6" height="20" rx="10" fill="#DCFADF"/><text class="fz-pt" x="21.8" y="14" text-anchor="middle" fill="#0B7A32">Live</text></g></g>
+<g class="fz-layer fz-L3 fz-launch"><polygon class="fz-sl" points="14,234 110,282 110,298 14,250" fill="#E6EAE7" stroke-linejoin="round"/><polygon class="fz-sr" points="110,282 206,234 206,250 110,298" fill="#D2D8D3" stroke-linejoin="round"/><polygon class="fz-top" points="110,186 206,234 110,282 14,234" fill="#FFFFFF" stroke-linejoin="round"/><g class="fz-lic" transform="matrix(1,.5,-1,.5,110,234)"><use href="#i-invest" x="-12" y="-12" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><line class="fz-ld" x1="212" y1="242" x2="236" y2="242"/><text class="fz-no" x="244" y="247">04</text><text class="fz-nm" x="266" y="248">Invest</text><g transform="translate(333.6,232)"><rect width="75.6" height="20" rx="10" fill="#FFF1D1"/><text class="fz-pt" x="37.8" y="14" text-anchor="middle" fill="#946000">Launching</text></g></g>
+<g class="fz-layer fz-L4 fz-live"><polygon class="fz-sl" points="14,204 110,252 110,268 14,220" fill="#8EE897" stroke-linejoin="round"/><polygon class="fz-sr" points="110,252 206,204 206,220 110,268" fill="#5FD06C" stroke-linejoin="round"/><polygon class="fz-top" points="110,156 206,204 110,252 14,204" fill="#CFFBD3" stroke-linejoin="round"/><g class="fz-lic" transform="matrix(1,.5,-1,.5,110,204)"><use href="#i-swap" x="-12" y="-12" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><line class="fz-ld" x1="212" y1="212" x2="236" y2="212"/><text class="fz-no" x="244" y="217">05</text><text class="fz-nm" x="266" y="218">Exchange</text><g transform="translate(352.8,202)"><rect width="107.6" height="20" rx="10" fill="#DCFADF"/><text class="fz-pt" x="53.8" y="14" text-anchor="middle" fill="#0B7A32">Live · FX next</text></g></g>
+<g class="fz-layer fz-L5 fz-next"><polygon class="fz-sl" points="14,174 110,222 110,238 14,190" fill="rgba(255,255,255,.3)" stroke="#B3BAB4" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/><polygon class="fz-sr" points="110,222 206,174 206,190 110,238" fill="rgba(255,255,255,.15)" stroke="#B3BAB4" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/><polygon class="fz-top" points="110,126 206,174 110,222 14,174" fill="rgba(255,255,255,.55)" stroke="#B3BAB4" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/><g class="fz-lic" transform="matrix(1,.5,-1,.5,110,174)"><use href="#i-borrow" x="-12" y="-12" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><line class="fz-ld" x1="212" y1="182" x2="236" y2="182"/><text class="fz-no" x="244" y="187">06</text><text class="fz-nm" x="266" y="188">Borrow</text><g transform="translate(333.6,172)"><rect width="43.6" height="20" rx="10" fill="#EFEFEF"/><text class="fz-pt" x="21.8" y="14" text-anchor="middle" fill="#6A6A6A">Next</text></g></g>
+<g class="fz-layer fz-L6 fz-next"><polygon class="fz-sl" points="14,144 110,192 110,208 14,160" fill="rgba(255,255,255,.3)" stroke="#B3BAB4" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/><polygon class="fz-sr" points="110,192 206,144 206,160 110,208" fill="rgba(255,255,255,.15)" stroke="#B3BAB4" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/><polygon class="fz-top" points="110,96 206,144 110,192 14,144" fill="rgba(255,255,255,.55)" stroke="#B3BAB4" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/><g class="fz-lic" transform="matrix(1,.5,-1,.5,110,144)"><use href="#i-business" x="-12" y="-12" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><line class="fz-ld" x1="212" y1="152" x2="236" y2="152"/><text class="fz-no" x="244" y="157">07</text><text class="fz-nm" x="266" y="158">Business</text><g transform="translate(352.8,142)"><rect width="43.6" height="20" rx="10" fill="#EFEFEF"/><text class="fz-pt" x="21.8" y="14" text-anchor="middle" fill="#6A6A6A">Next</text></g></g>
+</svg>
+<label class="fz-stack-hit fz-h0" for="fz-s0" data-i="0"><span class="fz-vh-txt">Spend, Live</span></label>
+<label class="fz-stack-hit fz-h1" for="fz-s1" data-i="1"><span class="fz-vh-txt">Earn, Live</span></label>
+<label class="fz-stack-hit fz-h2" for="fz-s2" data-i="2"><span class="fz-vh-txt">Move, Live</span></label>
+<label class="fz-stack-hit fz-h3" for="fz-s3" data-i="3"><span class="fz-vh-txt">Invest, Launching</span></label>
+<label class="fz-stack-hit fz-h4" for="fz-s4" data-i="4"><span class="fz-vh-txt">Exchange, Live · FX next</span></label>
+<label class="fz-stack-hit fz-h5" for="fz-s5" data-i="5"><span class="fz-vh-txt">Borrow, Next</span></label>
+<label class="fz-stack-hit fz-h6" for="fz-s6" data-i="6"><span class="fz-vh-txt">Business, Next</span></label></div>
+<div class="fz-card fz-sp" aria-live="polite">
+<div class="fz-sp-pane" data-i="0"><div class="fz-sp-top"><span class="fz-sp-ic"><svg class="fz-ic"><use href="#i-card"/></svg></span><div><h3>Spend</h3><span class="fz-pill fz-live">Live</span></div></div><div class="fz-sp-cols"><div class="fz-sp-box"><small>What you get</small><p>A Visa card, physical and virtual, with Apple Pay, Google Pay and cashback.</p></div><div class="fz-sp-box fz-fee"><small>Where the fee comes from</small><p>Interchange on every card payment, plus FX spread when spending abroad.</p></div></div></div>
+<div class="fz-sp-pane" data-i="1"><div class="fz-sp-top"><span class="fz-sp-ic"><svg class="fz-ic"><use href="#i-earn"/></svg></span><div><h3>Earn</h3><span class="fz-pill fz-live">Live</span></div></div><div class="fz-sp-cols"><div class="fz-sp-box"><small>What you get</small><p>soUSD: a dollar balance that grows automatically, with instant withdrawals.</p></div><div class="fz-sp-box fz-fee"><small>Where the fee comes from</small><p>The spread between what vault strategies earn and what users are paid. The biggest line today.</p></div></div></div>
+<div class="fz-sp-pane" data-i="2"><div class="fz-sp-top"><span class="fz-sp-ic"><svg class="fz-ic"><use href="#i-move"/></svg></span><div><h3>Move</h3><span class="fz-pill fz-live">Live</span></div></div><div class="fz-sp-cols"><div class="fz-sp-box"><small>What you get</small><p>Personal account and routing numbers, ACH and wires, on-ramps, cross-chain transfers.</p></div><div class="fz-sp-box fz-fee"><small>Where the fee comes from</small><p>A fee on fiat in and out, and on cross-border or cross-chain transfers.</p></div></div></div>
+<div class="fz-sp-pane" data-i="3"><div class="fz-sp-top"><span class="fz-sp-ic"><svg class="fz-ic"><use href="#i-invest"/></svg></span><div><h3>Invest</h3><span class="fz-pill fz-launch">Launching</span></div></div><div class="fz-sp-cols"><div class="fz-sp-box"><small>What you get</small><p>Tokenized stocks and ETFs (xStocks), backed 1:1, in the same self-custodied account.</p></div><div class="fz-sp-box fz-fee"><small>Where the fee comes from</small><p>A fee on each trade, and on holding yield-bearing stock positions.</p></div></div></div>
+<div class="fz-sp-pane" data-i="4"><div class="fz-sp-top"><span class="fz-sp-ic"><svg class="fz-ic"><use href="#i-swap"/></svg></span><div><h3>Exchange</h3><span class="fz-pill fz-live">Live · FX next</span></div></div><div class="fz-sp-cols"><div class="fz-sp-box"><small>What you get</small><p>Swaps between dollars, FUSE and stocks on Voltage. Next: hold euros, pay in dollars.</p></div><div class="fz-sp-box fz-fee"><small>Where the fee comes from</small><p>Swap fees and the liquidity-provider share on every trade. Becomes the FX desk.</p></div></div></div>
+<div class="fz-sp-pane" data-i="5"><div class="fz-sp-top"><span class="fz-sp-ic"><svg class="fz-ic"><use href="#i-borrow"/></svg></span><div><h3>Borrow</h3><span class="fz-pill fz-next">Next</span></div></div><div class="fz-sp-cols"><div class="fz-sp-box"><small>What you get</small><p>Borrow against dollars, crypto or stocks without selling them.</p></div><div class="fz-sp-box fz-fee"><small>Where the fee comes from</small><p>Interest paid by borrowers, with a protocol share kept by the network.</p></div></div></div>
+<div class="fz-sp-pane" data-i="6"><div class="fz-sp-top"><span class="fz-sp-ic"><svg class="fz-ic"><use href="#i-business"/></svg></span><div><h3>Business</h3><span class="fz-pill fz-next">Next</span></div></div><div class="fz-sp-cols"><div class="fz-sp-box"><small>What you get</small><p>Shared accounts with approvals, payroll, invoices and payouts for teams and platforms.</p></div><div class="fz-sp-box fz-fee"><small>Where the fee comes from</small><p>Subscription plans plus a fee on payment volume.</p></div></div></div>
+<div class="fz-ff" aria-label="How the fee flows">
+<div class="fz-ff-n"><span class="fz-ff-ic"><svg class="fz-ic fz-ffv" data-i="0"><use href="#i-card"/></svg><svg class="fz-ic fz-ffv" data-i="1"><use href="#i-earn"/></svg><svg class="fz-ic fz-ffv" data-i="2"><use href="#i-move"/></svg><svg class="fz-ic fz-ffv" data-i="3"><use href="#i-invest"/></svg><svg class="fz-ic fz-ffv" data-i="4"><use href="#i-swap"/></svg><svg class="fz-ic fz-ffv" data-i="5"><use href="#i-borrow"/></svg><svg class="fz-ic fz-ffv" data-i="6"><use href="#i-business"/></svg></span><small>User action</small></div>
+<div class="fz-ff-c"></div>
+<div class="fz-ff-n"><span class="fz-ff-ic fz-coin">$</span><small>Fee in stablecoins</small></div>
+<div class="fz-ff-c"></div>
+<div class="fz-ff-n"><span class="fz-ff-ic"><svg class="fz-ic"><use href="#i-wallet"/></svg></span><small>Revenue wallet</small></div>
+<div class="fz-ff-c"></div>
+<div class="fz-ff-n"><span class="fz-ff-ic fz-dark"><svg class="fz-ic"><use href="#i-flame"/></svg></span><small>Burn, from profit</small></div>
+</div>
+</div>
+</div>
+<div class="fz-xp-foot">
+<label class="fz-xp-go fz-prev" for="fz-t-why"><svg class="fz-ic"><use href="#i-arrow"/></svg><span><small>Back</small>Why Fuse</span></label>
+<label class="fz-xp-go fz-next" for="fz-t-flywheel"><span><small>Next</small>Flywheel &amp; FUSE</span><svg class="fz-ic"><use href="#i-arrow"/></svg></label>
+</div>
+</div>
+
+<!-- ===== FLYWHEEL & FUSE ===== -->
+<div class="fz-xp-panel" id="flywheel">
+<div class="fz-xp-head">
+<h2>Profit in. <span class="fz-serif">Buybacks out.</span> Supply down.</h2>
+<p class="fz-lede">FUSE is capped at 400M and inflation ends. Once the business runs on its own cashflow, a share of profit buys FUSE on Voltage and burns it, so every burn makes the token scarcer.</p>
+</div>
+<div class="fz-fwgrid">
+<div class="fz-fw">
+<svg class="fz-fw-ring" viewBox="0 0 680 640" aria-hidden="true">
+<circle cx="340" cy="320" r="210" fill="none" stroke="#E2F2E4" stroke-width="16"/>
+<circle cx="340" cy="320" r="210" fill="none" stroke="#2FB344" stroke-width="16" stroke-linecap="round" stroke-dasharray="90 569.73">
+<animate attributeName="stroke-dashoffset" from="0" to="-1319.47" dur="9s" repeatCount="indefinite"/>
+</circle>
+<g transform="translate(488.5 171.5) rotate(45)"><circle r="16" fill="#fff" stroke="#2FB344" stroke-width="2"/><path d="M-4 -7 L8 0 L-4 7 Z" fill="#085229" stroke="#085229" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(488.5 468.5) rotate(135)"><circle r="16" fill="#fff" stroke="#2FB344" stroke-width="2"/><path d="M-4 -7 L8 0 L-4 7 Z" fill="#085229" stroke="#085229" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(191.5 468.5) rotate(225)"><circle r="16" fill="#fff" stroke="#2FB344" stroke-width="2"/><path d="M-4 -7 L8 0 L-4 7 Z" fill="#085229" stroke="#085229" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(191.5 171.5) rotate(315)"><circle r="16" fill="#fff" stroke="#2FB344" stroke-width="2"/><path d="M-4 -7 L8 0 L-4 7 Z" fill="#085229" stroke="#085229" stroke-width="2" stroke-linejoin="round"/></g>
+</svg>
+<div class="fz-fw-core">
+<svg class="fz-mark" viewBox="0 0 21 24.2"><use href="#fuse-mark"/></svg>
+<b style="font-size:34px">Profit</b>
+<span>a share buys FUSE, then burns it</span>
+<span class="fz-pill fz-prop">Proposed</span>
+</div>
+<div class="fz-fw-node" style="--x:50%;--y:17.2%">
+<div class="fz-h"><span class="fz-fw-ic"><svg class="fz-ic"><use href="#i-users"/></svg></span><span class="fz-n">01</span></div>
+<b>Users bank on Fuse</b><small>Spend, save, send, invest.</small>
+</div>
+<div class="fz-fw-node" style="--x:80.9%;--y:50%">
+<div class="fz-h"><span class="fz-fw-ic"><svg class="fz-ic"><use href="#i-coins"/></svg></span><span class="fz-n">02</span></div>
+<b>Fees land onchain</b><small>As stablecoins, instantly.</small>
+</div>
+<div class="fz-fw-node" style="--x:50%;--y:82.8%">
+<div class="fz-h"><span class="fz-fw-ic fz-dark"><svg class="fz-ic"><use href="#i-swap"/></svg></span><span class="fz-n">03</span></div>
+<b>Contract buys FUSE</b><small>Small buys at unannounced times.</small>
+</div>
+<div class="fz-fw-node" style="--x:19.1%;--y:50%">
+<div class="fz-h"><span class="fz-fw-ic fz-dark"><svg class="fz-ic"><use href="#i-flame"/></svg></span><span class="fz-n">04</span></div>
+<b>FUSE is burned</b><small>The capped supply shrinks.</small>
+</div>
+<div class="fz-fw-loop"><svg class="fz-ic"><use href="#i-loop"/></svg>Back to step 01</div>
+</div>
+
+<div class="fz-card fz-tok">
+<div class="fz-k">FUSE token <a class="fz-btn fz-btn-dark fz-btn-sm" href="/get-fuse" style="height:32px;padding:0 14px;font-size:13px;text-transform:none;letter-spacing:0">Get FUSE</a></div>
+<div class="fz-supply-figs"><b>400M</b><span>hard cap, then no new FUSE</span><span class="fz-pill fz-prop">Proposed</span></div>
+<div class="fz-sbar fz-reveal"><div class="fz-fill"></div><div class="fz-res"></div><div class="fz-cap"></div></div>
+<div class="fz-sscale"><span>0</span><span>100M</span><span>200M</span><span>300M</span><span>400M</span></div>
+<p class="fz-skey"><span><i></i>~393M in circulation</span><span><i class="fz-r"></i>~7M minted once into a rewards contract</span></p>
+<ul class="fz-spec">
+<li><span>Inflation</span><span>Ends <span class="fz-pill fz-prop">Proposed</span></span></li>
+<li><span>Staking</span><span>DPoS · 48 h · ~6.8% APR today</span></li>
+<li><span>Staking rewards</span><span>Rewards contract for 2–3 years, then Solid revenue</span></li>
+<li><span>Base fee</span><span>Burned, every tx</span></li>
+<li><span>Buyback</span><span>A share of profit <span class="fz-pill fz-prop">Proposed</span></span></li>
+<li><span>Bought FUSE</span><span>100% burned</span></li>
+<li><span>Transaction cost</span><span>Fixed in dollars <span class="fz-pill fz-next">Next</span></span></li>
+</ul>
+<div class="fz-gchips">
+<span class="fz-gchip"><svg class="fz-ic"><use href="#i-pie"/></svg>Funded from profit</span>
+<span class="fz-gchip"><svg class="fz-ic"><use href="#i-clock"/></svg>Unannounced buy times</span>
+<span class="fz-gchip"><svg class="fz-ic"><use href="#i-drop"/></svg>Deep liquidity on the buyback pair</span>
+<span class="fz-gchip"><svg class="fz-ic"><use href="#i-flame"/></svg>Burned, not parked</span>
+<span class="fz-gchip"><svg class="fz-ic"><use href="#i-dash"/></svg>Public dashboard</span>
+</div>
+<p class="fz-note">With a fixed supply, a 1% burn works like a 1% yield for every holder. Not a forecast of token price: buybacks follow profit, and profit follows real usage.</p>
+</div>
+</div>
+<div class="fz-xp-foot">
+<label class="fz-xp-go fz-prev" for="fz-t-stack"><svg class="fz-ic"><use href="#i-arrow"/></svg><span><small>Back</small>Banking stack</span></label>
+<label class="fz-xp-go fz-next" for="fz-t-payments"><span><small>Next</small>Payments</span><svg class="fz-ic"><use href="#i-arrow"/></svg></label>
+</div>
+</div>
+
+<!-- ===== PAYMENTS ===== -->
+<div class="fz-xp-panel" id="payments">
+<div class="fz-xp-head">
+<h2>Where consumers and <span class="fz-serif">businesses meet.</span></h2>
+<p class="fz-lede">A Fuse account on both sides of the payment. Fuse-to-Fuse payments clear in seconds for a fraction of a cent.</p>
+</div>
+<input class="fz-vh-radio" type="radio" name="fz-pay" id="fz-p-payouts" checked><input class="fz-vh-radio" type="radio" name="fz-pay" id="fz-p-market"><input class="fz-vh-radio" type="radio" name="fz-pay" id="fz-p-agents">
+<div class="fz-segs" role="group" aria-label="Payment flows">
+<label class="fz-seg-btn" for="fz-p-payouts"><svg class="fz-ic"><use href="#i-globe"/></svg>Platform payouts</label>
+<label class="fz-seg-btn" for="fz-p-market"><svg class="fz-ic"><use href="#i-split"/></svg>Marketplaces</label>
+<label class="fz-seg-btn" for="fz-p-agents"><svg class="fz-ic"><use href="#i-bot"/></svg>AI agents</label>
+</div>
+<div class="fz-flowcard">
+<div class="fz-pay-pane" id="p-payouts">
+<div class="fz-flow">
+<div class="fz-fnode"><span class="fz-f-ic"><svg class="fz-ic"><use href="#i-store"/></svg></span><b>Platform</b><small>Funds one Fuse business account</small></div>
+<div class="fz-conn"><em>seconds</em></div>
+<div class="fz-fnode fz-hub"><span class="fz-f-ic"><svg class="fz-ic"><use href="#i-swap"/></svg></span><b>Voltage</b><small>FX into each worker's currency</small><span class="fz-tap"><svg class="fz-ic"><use href="#i-flame"/></svg>fee → buyback</span></div>
+<div class="fz-conn"><em>thousands at once</em></div>
+<div class="fz-fnode">
+<div class="fz-rows">
+<div class="fz-row"><span class="fz-av"><svg class="fz-ic"><use href="#i-user"/></svg></span><span class="fz-grow">Driver</span><span class="fz-cur">USD</span></div>
+<div class="fz-row"><span class="fz-av"><svg class="fz-ic"><use href="#i-user"/></svg></span><span class="fz-grow">Designer</span><span class="fz-cur">EUR</span></div>
+<div class="fz-row"><span class="fz-av"><svg class="fz-ic"><use href="#i-user"/></svg></span><span class="fz-grow">Creator</span><span class="fz-cur">GBP</span></div>
+<div class="fz-row"><span class="fz-av"><svg class="fz-ic"><use href="#i-user"/></svg></span><span class="fz-grow">Seller</span><span class="fz-cur">Local</span></div>
+</div>
+<div class="fz-rows-foot">Into Solid →<span><svg class="fz-ic" style="width:14px;height:14px"><use href="#i-earn"/></svg>earns yield</span><span><svg class="fz-ic" style="width:14px;height:14px"><use href="#i-card"/></svg>spends same day</span></div>
+</div>
+</div>
+<div class="fz-chips">
+<span class="fz-chip"><svg class="fz-ic"><use href="#i-bolt"/></svg>Seconds, not three days</span>
+<span class="fz-chip"><svg class="fz-ic"><use href="#i-x"/></svg>No per-payout wire fee</span>
+<span class="fz-chip"><svg class="fz-ic"><use href="#i-globe"/></svg>In the currency they want</span>
+</div>
+</div>
+<div class="fz-pay-pane" id="p-market">
+<div class="fz-flow">
+<div class="fz-fnode"><span class="fz-f-ic"><svg class="fz-ic"><use href="#i-cart"/></svg></span><b>Buyer pays</b><span class="fz-amt">$100</span></div>
+<div class="fz-conn"></div>
+<div class="fz-fnode fz-hub"><span class="fz-f-ic"><svg class="fz-ic"><use href="#i-lock"/></svg></span><b>Escrow</b><small>Held in a smart account until both sides confirm</small></div>
+<div class="fz-conn"><em>released</em></div>
+<div class="fz-fnode">
+<div class="fz-splitbar"><i style="--w:85%;--c:#2FB344"></i><i style="--w:10%;--c:#1A1A1A"></i><i style="--w:3%;--c:#7C5CFF"></i><i style="--w:2%;--c:#F5A524"></i></div>
+<div class="fz-rows">
+<div class="fz-row"><span class="fz-sw" style="background:#2FB344"></span><span class="fz-grow">Seller</span><b>$85</b></div>
+<div class="fz-row"><span class="fz-sw" style="background:#1A1A1A"></span><span class="fz-grow">Platform fee</span><b>$10</b></div>
+<div class="fz-row"><span class="fz-sw" style="background:#7C5CFF"></span><span class="fz-grow">Affiliate</span><b>$3</b></div>
+<div class="fz-row"><span class="fz-sw" style="background:#F5A524"></span><span class="fz-grow">Tax wallet</span><b>$2</b></div>
+</div>
+<span class="fz-memo">memo: invoice ID</span>
+</div>
+</div>
+<div class="fz-chips">
+<span class="fz-chip"><svg class="fz-ic"><use href="#i-check"/></svg>One atomic transaction</span>
+<span class="fz-chip"><svg class="fz-ic"><use href="#i-lock"/></svg>Refunds are code, not tickets</span>
+<span class="fz-chip"><svg class="fz-ic"><use href="#i-bolt"/></svg>Sellers paid when a sale clears</span>
+</div>
+<p class="fz-note">Example amounts.</p>
+</div>
+<div class="fz-pay-pane" id="p-agents">
+<div class="fz-flow">
+<div class="fz-fnode"><span class="fz-f-ic"><svg class="fz-ic"><use href="#i-user"/></svg></span><b>Owner</b><small>Sets the agent's spending limit</small><div class="fz-limit"><i style="--p:40%"></i></div><div class="fz-limit-l">$40 of $100 a day used</div></div>
+<div class="fz-conn"></div>
+<div class="fz-fnode fz-hub"><span class="fz-f-ic"><svg class="fz-ic"><use href="#i-bot"/></svg></span><b>AI agent</b><small>Pays on its own, inside the limit</small></div>
+<div class="fz-conn"><em>x402 · MPP</em></div>
+<div class="fz-fnode">
+<div class="fz-rows">
+<div class="fz-row"><span class="fz-av"><svg class="fz-ic"><use href="#i-cart"/></svg></span><span class="fz-grow">Goods</span><svg class="fz-ic fz-ok"><use href="#i-check"/></svg></div>
+<div class="fz-row"><span class="fz-av"><svg class="fz-ic"><use href="#i-data"/></svg></span><span class="fz-grow">Data</span><svg class="fz-ic fz-ok"><use href="#i-check"/></svg></div>
+<div class="fz-row"><span class="fz-av"><svg class="fz-ic"><use href="#i-plug"/></svg></span><span class="fz-grow">APIs</span><svg class="fz-ic fz-ok"><use href="#i-check"/></svg></div>
+</div>
+<div class="fz-rows-foot">Settled on Fuse</div>
+</div>
+</div>
+<div class="fz-chips">
+<span class="fz-chip"><svg class="fz-ic"><use href="#i-lock"/></svg>Limits set by the owner</span>
+<span class="fz-chip"><svg class="fz-ic"><use href="#i-code"/></svg>x402 and MPP standards</span>
+</div>
+<p class="fz-note">Example limit.</p>
+</div>
+</div>
+<div class="fz-xp-foot">
+<label class="fz-xp-go fz-prev" for="fz-t-flywheel"><svg class="fz-ic"><use href="#i-arrow"/></svg><span><small>Back</small>Flywheel &amp; FUSE</span></label>
+<label class="fz-xp-go fz-next" for="fz-t-chain"><span><small>Next</small>Chain</span><svg class="fz-ic"><use href="#i-arrow"/></svg></label>
+</div>
+</div>
+
+<!-- ===== CHAIN ===== -->
+<div class="fz-xp-panel" id="chain">
+<div class="fz-xp-head">
+<h2>A payments chain, <span class="fz-serif">upgraded</span> for stablecoins.</h2>
+<p class="fz-lede">EVM-compatible and live since 2019. Faster blocks now; fees fixed in dollars, gasless stablecoins and passkeys next.</p>
+</div>
+<div class="fz-lanes" id="lanes">
+<div class="fz-lane">
+<div class="fz-lane-l"><b>Before</b><small>5 s blocks · final after a few blocks</small></div>
+<div class="fz-track fz-pend" style="--s:225px;--d:5s"></div>
+<div class="fz-lane-m"><b>5 s</b><small>block time</small></div>
+</div>
+<div class="fz-lane fz-hl">
+<div class="fz-lane-l"><b>Next</b><small>2 s blocks · Nethermind upgrade, stronger validator hardware</small></div>
+<div class="fz-track fz-pend" style="--s:90px;--d:2s"></div>
+<div class="fz-lane-m"><b>~2 s</b><small>to confirm in Solid</small></div>
+</div>
+<div class="fz-lanes-key"><span><i></i>Block produced</span><span><i class="fz-f"></i>Payment final</span><span style="color:#5F6B62">Shown in real time</span></div>
+</div>
+<p class="fz-up-link">Dollar-fixed fees, gasless transfers, passkeys, private payments and bridges are on the <label class="fz-lnk" for="fz-t-roadmap">roadmap</label>.</p>
+<div class="fz-xp-foot">
+<label class="fz-xp-go fz-prev" for="fz-t-payments"><svg class="fz-ic"><use href="#i-arrow"/></svg><span><small>Back</small>Payments</span></label>
+<label class="fz-xp-go fz-next" for="fz-t-roadmap"><span><small>Next</small>Roadmap</span><svg class="fz-ic"><use href="#i-arrow"/></svg></label>
+</div>
+</div>
+
+<!-- ===== ROADMAP ===== -->
+<div class="fz-xp-panel" id="roadmap">
+<div class="fz-xp-head">
+<h2>What we're building, in order.</h2>
+<p class="fz-lede">Every phase and milestone for 2026–2027, in one place. Coming soon.</p>
+</div>
+<div class="fz-rm" id="rm">
+<input class="fz-vh-radio" type="radio" name="fz-flt" id="fz-f-all" checked><input class="fz-vh-radio" type="radio" name="fz-flt" id="fz-f-token"><input class="fz-vh-radio" type="radio" name="fz-flt" id="fz-f-apps"><input class="fz-vh-radio" type="radio" name="fz-flt" id="fz-f-contracts"><input class="fz-vh-radio" type="radio" name="fz-flt" id="fz-f-chain">
+<div class="fz-soon-card"><div class="fz-soon-blur" aria-hidden="true"><div class="sk-rail"><span></span><span></span><span></span><span></span></div><div class="sk-cols"><div class="sk-col"><div class="sk-top"><i style="width:56px"></i><i class="sk-pill"></i></div><i class="sk-date"></i><i class="sk-title"></i><div class="sk-meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><ul class="sk-items"><li><i class="sk-ic"></i><i class="sk-tx" style="width:74%"></i></li><li><i class="sk-ic"></i><i class="sk-tx" style="width:58%"></i></li><li><i class="sk-ic"></i><i class="sk-tx" style="width:82%"></i></li><li><i class="sk-ic"></i><i class="sk-tx" style="width:64%"></i></li><li><i class="sk-ic"></i><i class="sk-tx" style="width:50%"></i></li></ul></div><div class="sk-col"><div class="sk-top"><i style="width:56px"></i><i class="sk-pill"></i></div><i class="sk-date"></i><i class="sk-title"></i><div class="sk-meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><ul class="sk-items"><li><i class="sk-ic"></i><i class="sk-tx" style="width:74%"></i></li><li><i class="sk-ic"></i><i class="sk-tx" style="width:58%"></i></li><li><i class="sk-ic"></i><i class="sk-tx" style="width:82%"></i></li><li><i class="sk-ic"></i><i class="sk-tx" style="width:64%"></i></li><li><i class="sk-ic"></i><i class="sk-tx" style="width:50%"></i></li></ul></div><div class="sk-col"><div class="sk-top"><i style="width:56px"></i><i class="sk-pill"></i></div><i class="sk-date"></i><i class="sk-title"></i><div class="sk-meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><ul class="sk-items"><li><i class="sk-ic"></i><i class="sk-tx" style="width:74%"></i></li><li><i class="sk-ic"></i><i class="sk-tx" style="width:58%"></i></li><li><i class="sk-ic"></i><i class="sk-tx" style="width:82%"></i></li><li><i class="sk-ic"></i><i class="sk-tx" style="width:64%"></i></li></ul></div><div class="sk-col"><div class="sk-top"><i style="width:56px"></i><i class="sk-pill"></i></div><i class="sk-date"></i><i class="sk-title"></i><div class="sk-meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><ul class="sk-items"><li><i class="sk-ic"></i><i class="sk-tx" style="width:74%"></i></li><li><i class="sk-ic"></i><i class="sk-tx" style="width:58%"></i></li><li><i class="sk-ic"></i><i class="sk-tx" style="width:82%"></i></li><li><i class="sk-ic"></i><i class="sk-tx" style="width:64%"></i></li></ul></div></div></div><div class="fz-soon-over"><div class="fz-soon-in"><span class="fz-soon-pill">Coming soon</span><p class="fz-soon-h">The 2026–2027 roadmap is on its way</p><p class="fz-soon-p">Every phase and milestone will be published here soon.</p></div></div></div>
+</div>
+<div class="fz-xp-foot">
+<label class="fz-xp-go fz-prev" for="fz-t-chain"><svg class="fz-ic"><use href="#i-arrow"/></svg><span><small>Back</small>Chain</span></label>
+<a class="fz-xp-go fz-next" href="#next-steps"><span><small>Next</small>Get involved</span><svg class="fz-ic"><use href="#i-arrow"/></svg></a>
+</div>
+</div>
+
+</div>
+</section>
+</div>
+<div class="fz-root">
+<section class="fz-cta" id="next-steps">
+<div class="fz-wrap">
+<div class="fz-wp fz-reveal">
+<div>
+<span class="fz-eyebrow">What happens next</span>
+<h2>The whitepaper <span class="fz-serif">is coming.</span></h2>
+<div class="fz-wp-list">
+<span><svg class="fz-ic"><use href="#i-lock"/></svg>Hard cap</span>
+<span><svg class="fz-ic"><use href="#i-pie"/></svg>Buyback plan</span>
+<span><svg class="fz-ic"><use href="#i-flame"/></svg>Burn mechanics</span>
+<span><svg class="fz-ic"><use href="#i-stake"/></svg>Staking rewards</span>
+<span><svg class="fz-ic"><use href="#i-dash"/></svg>Dashboard</span>
+</div>
+<p style="margin:16px 0 0;font-size:14px">Published with the contract addresses, before inflation ends and the first buyback runs.</p>
+</div>
+<div class="fz-wp-cta">
+<a class="fz-btn fz-btn-mint" href="https://docs.fuse.io/">Start building</a>
+<a class="fz-btn fz-btn-line" href="https://solid.xyz/">Open a Solid account</a>
+<a class="fz-btn fz-btn-line" href="https://app.voltage.finance/">Trade on our DEX</a>
+</div>
+</div>
+
+<div class="fz-join">
+<a class="fz-jc fz-reveal" href="https://console.fuse.io/build"><span class="fz-bi"><svg class="fz-ic"><use href="#i-code"/></svg></span><b>Build on Fuse</b><small>Ship payments apps on the same rails as Solid.</small><span class="fz-go">Start building <svg class="fz-ic"><use href="#i-arrow"/></svg></span></a>
+<a class="fz-jc fz-reveal fz-d1" href="https://docs.fuse.io/docs/developers/tutorials/validators/getting-started-as-a-validator-on-fuse-mainnet"><span class="fz-bi"><svg class="fz-ic"><use href="#i-server"/></svg></span><b>Run a validator</b><small>Secure the network and earn FUSE rewards.</small><span class="fz-go">Set up a node <svg class="fz-ic"><use href="#i-arrow"/></svg></span></a>
+<a class="fz-jc fz-reveal fz-d2" href="https://console.fuse.io/staking"><span class="fz-bi"><svg class="fz-ic"><use href="#i-stake"/></svg></span><b>Stake FUSE</b><small>Delegate to a validator, 48-hour cycles.</small><span class="fz-go">Stake now <svg class="fz-ic"><use href="#i-arrow"/></svg></span></a>
+<a class="fz-jc fz-reveal fz-d3" href="/ecosystem"><span class="fz-bi"><svg class="fz-ic"><use href="#i-handshake"/></svg></span><b>Join the ecosystem</b><small>Partner with the businesses already on Fuse.</small><span class="fz-go">Explore projects <svg class="fz-ic"><use href="#i-arrow"/></svg></span></a>
+</div>
+<p class="fz-foot-note">Roadmap items marked Next, Proposed or with a future date are plans, not commitments, and may change.</p>
+</div>
+</section>
+</div>
+<div class="fz-root">
+
+</div>
+<script>
+(function(){
+  var root=document.documentElement; root.classList.add('fz-js');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO='IntersectionObserver' in window;
+  function all(s,c){return [].slice.call((c||document).querySelectorAll(s));}
+  if(reduce){all('.fz-root svg').forEach(function(s){if(s.pauseAnimations)s.pauseAnimations();});}
+
+  /* reveal + count up */
+  function countUp(el){
+    var end=+el.getAttribute('data-count'); if(reduce){el.textContent=end;return;}
+    var t0=null,dur=1400;
+    function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/dur,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}
+    el.textContent='0'; requestAnimationFrame(step);
+  }
+  var revealEls=all('.fz-reveal');
+  if(hasIO){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('fz-in');all('[data-count]',e.target).forEach(countUp);io.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){io.observe(el);});
+  } else { revealEls.forEach(function(el){el.classList.add('fz-in');}); }
+
+  /* explorer tabs: the radios switch panels; this adds scrolling, deep links and arrow keys */
+  var xp=document.getElementById('explore'); if(!xp)return;
+  var strip=xp.querySelector('.fz-xp-tabs');
+  var radios=all('input[name="fz-xp"]',xp), ids=radios.map(function(r){return r.id.slice(5);});
+  function centerTab(id){
+    var t=strip.querySelector('[for="fz-t-'+id+'"]');
+    if(t)strip.scrollTo({left:t.offsetLeft-(strip.clientWidth-t.offsetWidth)/2,behavior:reduce?'auto':'smooth'});
+  }
+  function openTab(id,from){
+    var i=ids.indexOf(id); if(i<0)return;
+    radios[i].checked=true; centerTab(id);
+    if(history.replaceState)history.replaceState(null,'','#'+id);
+    var top=xp.getBoundingClientRect().top+window.scrollY-70;
+    // from the bar or a panel button: only scroll back up if the reader is already deeper than the panel top
+    if(from==='outside'||window.scrollY>top+2)window.scrollTo({top:top,behavior:reduce?'auto':'smooth'});
+  }
+  all('label[for^="fz-t-"]').forEach(function(l){
+    var id=l.htmlFor.slice(5), from=!xp.contains(l)?'outside':strip.contains(l)?'bar':'panel';
+    l.addEventListener('click',function(e){e.preventDefault();openTab(id,from);});
+  });
+  radios.forEach(function(r,i){r.addEventListener('change',function(){if(r.checked){centerTab(ids[i]);if(history.replaceState)history.replaceState(null,'','#'+ids[i]);}});});
+  all('a[href^="#"]').forEach(function(a){
+    var id=a.getAttribute('href').slice(1);
+    if(ids.indexOf(id)>=0)a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openTab(id,'outside');});
+  });
+  var startHash=location.hash.slice(1);
+  if(ids.indexOf(startHash)>=0){radios[ids.indexOf(startHash)].checked=true;window.addEventListener('load',function(){openTab(startHash,'outside');});}
+  window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(ids.indexOf(h)>=0)openTab(h,'outside');});
+
+  /* the other switches, roadmap items and in-page links also work where the default click is blocked (Webflow's preview) */
+  all('.fz-root label[for]').forEach(function(l){
+    if(l.htmlFor.indexOf('fz-t-')===0)return;
+    l.addEventListener('click',function(e){
+      var r=document.getElementById(l.htmlFor); if(!r)return;
+      e.preventDefault(); if(!r.checked){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));}
+    });
+  });
+  all('.fz-root details>summary').forEach(function(s){
+    s.addEventListener('click',function(e){e.preventDefault();s.parentNode.open=!s.parentNode.open;});
+  });
+  all('.fz-root a[href^="#"]').forEach(function(a){
+    var t=document.getElementById(a.getAttribute('href').slice(1));
+    if(t&&ids.indexOf(t.id)<0)a.addEventListener('click',function(e){e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth'});});
+  });
+
+  /* banking stack: hover to preview, autoplay while in view until the reader takes over */
+  var grid=xp.querySelector('.fz-stack-grid');
+  if(grid){
+    var sr=all('input[name="fz-stack"]',grid), N=sr.length, cur=0, auto=true, timer=null, list=grid.querySelector('.fz-stack-list');
+    var sel=function(i){cur=i;sr[i].checked=true;};
+    var stopAuto=function(){auto=false;clearInterval(timer);};
+    sr.forEach(function(r,i){
+      r.addEventListener('change',function(){if(r.checked)cur=i;});
+      // the stack is drawn bottom-up, so Up moves to the next layer
+      r.addEventListener('keydown',function(e){
+        var n=null;
+        if(e.key==='ArrowUp'||e.key==='ArrowRight')n=Math.min(i+1,N-1);
+        if(e.key==='ArrowDown'||e.key==='ArrowLeft')n=Math.max(i-1,0);
+        if(n!==null){e.preventDefault();stopAuto();sr[n].focus();sel(n);}
+      });
+    });
+    all('.fz-stack-hit',grid).forEach(function(h){
+      var i=+h.getAttribute('data-i');
+      h.addEventListener('mouseenter',function(){stopAuto();if(i!==cur)sel(i);});
+      h.addEventListener('click',stopAuto);
+    });
+    list.addEventListener('mouseenter',stopAuto);
+    if(!reduce&&hasIO){
+      new IntersectionObserver(function(es){es.forEach(function(e){
+        clearInterval(timer);
+        if(e.isIntersecting&&auto)timer=setInterval(function(){sel((cur+1)%N);},3200);
+      });},{threshold:.3}).observe(list);
+    }
+  }
+})();
+</script>
+<script>
+(function(){var n=document.getElementById('fz-nav');if(!n)return;var f=function(){n.classList.toggle('fz-scrolled',window.scrollY>40);};f();window.addEventListener('scroll',f,{passive:true});})();
+</script>
+</body>
+</html>
+
+
+<script>(function(){var n=document.querySelector(".navbar_component"),m=document.getElementById("fzr");if(!n||!m)return;function f(){var h=Math.round(n.getBoundingClientRect().height);m.style.marginTop=(-h)+"px";m.style.setProperty("--wf-nav",h+"px");}f();addEventListener("resize",f);setTimeout(f,600);})();</script><style>
+/* sits between the live Webflow navbar and footer */
+.fz-root{--nav-h:0px!important}
+#fzr{overflow-x:clip}
+/* blend with the live navbar: the hero runs underneath it, like the other fuse.io pages */
+.navbar_component{position:relative;z-index:100}
+.fz-root .fz-hero,.fz-root .gf-hero{padding-top:calc(var(--wf-nav,178px) + 50px)!important}
+@media(max-width:960px){.fz-root .fz-hero,.fz-root .gf-hero{padding-top:calc(var(--wf-nav,96px) + 36px)!important}}
+</style>

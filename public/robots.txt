@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /templates/
+Disallow: /pt/
+
+Sitemap: https://www.fuse.io/sitemap.xml

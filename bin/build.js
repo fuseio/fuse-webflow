@@ -3,7 +3,8 @@ import { readdirSync } from 'fs';
 import { join, sep } from 'path';
 
 // Config output
-const BUILD_DIRECTORY = 'dist';
+// Written into public/, so the site serves them at /scripts/*.js and /styles/*.css.
+const BUILD_DIRECTORY = 'public';
 const PRODUCTION = process.env.NODE_ENV === 'production';
 
 // Config entrypoint files
@@ -44,6 +45,8 @@ const context = await esbuild.context({
   sourcemap: !PRODUCTION,
   target: PRODUCTION ? 'es2020' : 'esnext',
   inject: LIVE_RELOAD ? ['./bin/live-reload.js'] : undefined,
+  // Images in public/wf/ are served by the site: leave url(/wf/…) as it is.
+  external: ['/wf/*'],
   define: {
     SERVE_ORIGIN: JSON.stringify(SERVE_ORIGIN),
   },

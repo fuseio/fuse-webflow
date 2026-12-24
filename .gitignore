@@ -23,3 +23,18 @@ node_modules/
 
 # Production files
 dist
+
+# Astro
+.astro/
+.vercel/
+
+# Built from src/scripts and src/styles by bin/build.js
+public/scripts/
+public/styles/
+
+# Webflow importer download cache
+.webflow-cache/
+
+# Playwright
+test-results/
+playwright-report/

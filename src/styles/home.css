@@ -31,7 +31,7 @@ a.inherit {
   .home-offering-grid-item-info-title {
     padding-left: 30px;
     border-width: 0 0 0 1px;
-    border-image: url('https://uploads-ssl.webflow.com/63a6d0820bd1f472b4150067/652fbb6664af99c683b5a633_Vector%20522.svg') 0% 50% stretch;
+    border-image: url('/wf/63a6d0820bd1f472b4150067/652fbb6664af99c683b5a633_Vector-522.svg') 0% 50% stretch;
     border-style: solid;
   }
 }

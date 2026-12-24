@@ -1,0 +1,11 @@
+# Fuse Network
+> Fuse is an EVM-compatible L1 blockchain built for payments. It provides the infrastructure layer for real-world financial applications, combining low-cost transactions ($0.0001/tx), high throughput, and a full-stack approach to consumer payments — from chain to card.
+## Key pages
+- [Homepage](https://fuse.io): Overview of Fuse Network, its positioning as the settlement layer for the agentic economy, and its vertically integrated stack (Fuse Chain → Voltage Finance → Solid).
+- [Fuse SDK](https://docs.fuse.io/docs/developers/fusebox/sdk/README.md): Developer SDK for building payment applications on Fuse. Includes wallet creation, token transfers, and smart contract interaction.
+- [Fuse Console](https://console.fuse.io): Operator dashboard for managing projects, API keys, and on-chain activity on Fuse Network.
+- [Developer Docs](https://docs.fuse.io): Full technical documentation for building on Fuse, including APIs, smart contracts, and integration guides.
+- [Fuse AI](https://ai.fuse.io): Pay-per-request business payments and loyalty API for Fuse, with a single 402 response that accepts both x402 (USDC on Base via Coinbase CDP) and MPP (Tempo USDC, Stripe cards, Bitcoin Lightning via Spark) on the same endpoints. Exposes Fuse network stats, wallet lookups, DeFi opportunities, and on-chain loyalty token deploy/mint/balance — consumable by any x402 or MPP-aware agent without subscriptions or API keys.
+- [MCP Server](https://mcp.fuse.io/mcp): Fuse's Model Context Protocol server. Enables AI agents to interact with Fuse Network — read blockchain state, submit transactions, and trigger payment flows. 35 read tools available free; 50 write tools available self-hosted.
+- [x402 Protocol](https://docs.fuse.io/docs/basics/fuse-ai/fuse-x402-agentic-payments-for-fuse-apis): Per-request micropayment protocol built on Fuse. Allows AI agents and applications to pay for resources inline, without subscriptions or pre-authorization.
+- [MPP / Agentic Payments](https://docs.fuse.io/docs/developers/building-on-fuse/fuse-ai/fuse-ai): Documentation for Fuse's agentic payment standards, including support for MPP, UCP, ACP, and AP2 protocols.

@@ -50,7 +50,7 @@ a:hover .link-arrow {
 
 @media only screen and (min-width: 992px) {
   .newsletter {
-    background-image: url(https://assets-global.website-files.com/63a6d0820bd1f472b4150067/6550ea70de5933fd688bf0de_Frame%201000005380.svg),
+    background-image: url(/wf/63a6d0820bd1f472b4150067/6550ea70de5933fd688bf0de_Frame-1000005380.svg),
       linear-gradient(180deg, #b4f9ba -28.33%, rgba(242, 242, 242, 0) 100%);
   }
 }
